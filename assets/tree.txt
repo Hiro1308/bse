@@ -1,0 +1,4749 @@
+assets
+├── avatar
+│   ├── arms
+│   │   ├── armour
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── bracers
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── gloves
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── copper.png
+│   │   │   ├── forest.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── silver.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── steel.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   └── hands
+│   │       └── ring
+│   │           ├── blue.png
+│   │           ├── green.png
+│   │           ├── orange.png
+│   │           ├── purple.png
+│   │           ├── red.png
+│   │           └── yellow.png
+│   ├── beards
+│   │   ├── beard
+│   │   │   ├── 5oclock_shadow.png
+│   │   │   ├── basic.png
+│   │   │   ├── medium.png
+│   │   │   └── trimmed.png
+│   │   └── mustache
+│   │       ├── basic.png
+│   │       ├── bigstache.png
+│   │       ├── chevron.png
+│   │       ├── french.png
+│   │       ├── handlebar.png
+│   │       ├── horseshoe.png
+│   │       ├── lampshade.png
+│   │       └── walrus.png
+│   ├── body
+│   │   ├── amber.png
+│   │   ├── black.png
+│   │   ├── blue.png
+│   │   ├── bright_green.png
+│   │   ├── bronze.png
+│   │   ├── brown.png
+│   │   ├── dark_green.png
+│   │   ├── fur_black.png
+│   │   ├── fur_brown.png
+│   │   ├── fur_copper.png
+│   │   ├── fur_gold.png
+│   │   ├── fur_grey.png
+│   │   ├── fur_tan.png
+│   │   ├── fur_white.png
+│   │   ├── green.png
+│   │   ├── idle.png
+│   │   ├── lavender.png
+│   │   ├── light.png
+│   │   ├── olive.png
+│   │   ├── pale_green.png
+│   │   ├── skeleton.png
+│   │   ├── taupe.png
+│   │   ├── zombie.png
+│   │   └── zombie_green.png
+│   ├── eyes
+│   │   ├── cyclops
+│   │   │   ├── blue.png
+│   │   │   ├── brown.png
+│   │   │   ├── cyclops.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── orange.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   └── yellow.png
+│   │   └── human
+│   │       ├── blue.png
+│   │       ├── brown.png
+│   │       ├── gray.png
+│   │       ├── green.png
+│   │       ├── idle.png
+│   │       ├── orange.png
+│   │       ├── purple.png
+│   │       ├── red.png
+│   │       └── yellow.png
+│   ├── facial
+│   │   ├── eyepatch
+│   │   │   ├── base.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── glasses
+│   │   │   ├── glasses
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brass.png
+│   │   │   │   ├── bronze.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── ceramic.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── copper.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gold.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── iron.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── silver.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── steel.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── nerd
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brass.png
+│   │   │   │   ├── bronze.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── ceramic.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── copper.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gold.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── iron.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── silver.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── steel.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── round
+│   │   │   │   ├── base.png
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brass.png
+│   │   │   │   ├── bronze.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── ceramic.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── copper.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gold.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── iron.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── silver.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── steel.png
+│   │   │   │   ├── sunglasses.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── secretary
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brass.png
+│   │   │   │   ├── bronze.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── ceramic.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── copper.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gold.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── iron.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── silver.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── steel.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   └── sunglasses
+│   │   │       ├── base.png
+│   │   │       ├── black.png
+│   │   │       ├── blue.png
+│   │   │       ├── bluegray.png
+│   │   │       ├── brass.png
+│   │   │       ├── bronze.png
+│   │   │       ├── brown.png
+│   │   │       ├── ceramic.png
+│   │   │       ├── charcoal.png
+│   │   │       ├── copper.png
+│   │   │       ├── forest.png
+│   │   │       ├── gold.png
+│   │   │       ├── gray.png
+│   │   │       ├── green.png
+│   │   │       ├── idle.png
+│   │   │       ├── iron.png
+│   │   │       ├── lavender.png
+│   │   │       ├── leather.png
+│   │   │       ├── maroon.png
+│   │   │       ├── navy.png
+│   │   │       ├── orange.png
+│   │   │       ├── pink.png
+│   │   │       ├── purple.png
+│   │   │       ├── red.png
+│   │   │       ├── rose.png
+│   │   │       ├── silver.png
+│   │   │       ├── sky.png
+│   │   │       ├── slate.png
+│   │   │       ├── steel.png
+│   │   │       ├── sunglasses.png
+│   │   │       ├── tan.png
+│   │   │       ├── teal.png
+│   │   │       ├── walnut.png
+│   │   │       ├── white.png
+│   │   │       └── yellow.png
+│   │   ├── masks
+│   │   │   ├── dark.png
+│   │   │   └── light.png
+│   │   └── monocle
+│   │       ├── base.png
+│   │       ├── brass.png
+│   │       ├── bronze.png
+│   │       ├── ceramic.png
+│   │       ├── copper.png
+│   │       ├── gold.png
+│   │       ├── idle.png
+│   │       ├── iron.png
+│   │       ├── silver.png
+│   │       └── steel.png
+│   ├── feet
+│   │   ├── armour
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── boots
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── copper.png
+│   │   │   ├── forest.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── silver.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── steel.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── hoofs
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── hoofs.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   └── zombie_green.png
+│   │   ├── sandals
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── copper.png
+│   │   │   ├── forest.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── silver.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── steel.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── shoes
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── copper.png
+│   │   │   ├── forest.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── silver.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── steel.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── slippers
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   └── socks
+│   │       ├── black.png
+│   │       ├── blue.png
+│   │       ├── bluegray.png
+│   │       ├── brown.png
+│   │       ├── charcoal.png
+│   │       ├── forest.png
+│   │       ├── gray.png
+│   │       ├── green.png
+│   │       ├── idle.png
+│   │       ├── lavender.png
+│   │       ├── leather.png
+│   │       ├── maroon.png
+│   │       ├── navy.png
+│   │       ├── orange.png
+│   │       ├── pink.png
+│   │       ├── purple.png
+│   │       ├── red.png
+│   │       ├── rose.png
+│   │       ├── sky.png
+│   │       ├── slate.png
+│   │       ├── tan.png
+│   │       ├── teal.png
+│   │       ├── walnut.png
+│   │       ├── white.png
+│   │       └── yellow.png
+│   ├── hair
+│   │   ├── afro
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── balding
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bangs
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bangs_bun
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bangslong
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bangsshort
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bedhead
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bob
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bob_side_part
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── braid
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── bunches
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── buzzcut
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── cornrows
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── cowlick
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── cowlick_tall
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── curls_large
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── curly_long
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── curly_short
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── curly_short2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── curtains
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── curtains_long
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── dreadlocks_long
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── dreadlocks_short
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── flat_top_fade
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── flat_top_straight
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── half_up
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── halfmessy
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── high_and_tight
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── idol
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── jewfro
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── lob
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── long
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── long_center_part
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── long_messy
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── long_messy2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── long_straight
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── long_tied
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── longhawk
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── loose
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── messy1
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── messy2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── messy3
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── mop
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── natural
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── page
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── page2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── parted
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── parted2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── parted3
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── parted_side_bangs
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── parted_side_bangs2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── pigtails
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── pigtails_bangs
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── pixie
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── plain
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── ponytail
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── princess
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── relm_short
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── shorthawk
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── single
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── spiked
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── spiked2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── spiked_beehive
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── spiked_liberty
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── spiked_liberty2
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── spiked_porcupine
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── swoop
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── swoop_side
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── twists_fade
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── twists_straight
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── unkempt
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── wavy
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   ├── xlong
+│   │   │   ├── ash.png
+│   │   │   ├── black.png
+│   │   │   ├── blonde.png
+│   │   │   ├── blue.png
+│   │   │   ├── carrot.png
+│   │   │   ├── chestnut.png
+│   │   │   ├── dark_brown.png
+│   │   │   ├── dark_gray.png
+│   │   │   ├── ginger.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── light_brown.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── platinum.png
+│   │   │   ├── purple.png
+│   │   │   ├── raven.png
+│   │   │   ├── red.png
+│   │   │   ├── redhead.png
+│   │   │   ├── rose.png
+│   │   │   ├── sandy.png
+│   │   │   ├── strawberry.png
+│   │   │   ├── violet.png
+│   │   │   └── white.png
+│   │   └── xlong_wavy
+│   │       ├── ash.png
+│   │       ├── black.png
+│   │       ├── blonde.png
+│   │       ├── blue.png
+│   │       ├── carrot.png
+│   │       ├── chestnut.png
+│   │       ├── dark_brown.png
+│   │       ├── dark_gray.png
+│   │       ├── ginger.png
+│   │       ├── gold.png
+│   │       ├── gray.png
+│   │       ├── green.png
+│   │       ├── idle.png
+│   │       ├── light_brown.png
+│   │       ├── navy.png
+│   │       ├── orange.png
+│   │       ├── pink.png
+│   │       ├── platinum.png
+│   │       ├── purple.png
+│   │       ├── raven.png
+│   │       ├── red.png
+│   │       ├── redhead.png
+│   │       ├── rose.png
+│   │       ├── sandy.png
+│   │       ├── strawberry.png
+│   │       ├── violet.png
+│   │       └── white.png
+│   ├── hat
+│   │   ├── bandana
+│   │   │   ├── bandana_gray.png
+│   │   │   ├── bandana_red.png
+│   │   │   ├── bandana_white.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── christmas
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── crown
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── copper.png
+│   │   │   ├── crown_blue.png
+│   │   │   ├── crown_gold.png
+│   │   │   ├── crown_gray.png
+│   │   │   ├── crown_red.png
+│   │   │   ├── forest.png
+│   │   │   ├── gold.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── silver.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── steel.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── grated
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── headband
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── hijab
+│   │   │   ├── base.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── horned
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── magic
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── morion
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── pigface
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── pirate
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── original.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── round
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── slit
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   └── tophat
+│   │       ├── base.png
+│   │       ├── base_brown.png
+│   │       ├── black.png
+│   │       ├── blue.png
+│   │       ├── bluegray.png
+│   │       ├── brown.png
+│   │       ├── charcoal.png
+│   │       ├── forest.png
+│   │       ├── gray.png
+│   │       ├── green.png
+│   │       ├── idle.png
+│   │       ├── lavender.png
+│   │       ├── leather.png
+│   │       ├── maroon.png
+│   │       ├── navy.png
+│   │       ├── orange.png
+│   │       ├── pink.png
+│   │       ├── purple.png
+│   │       ├── red.png
+│   │       ├── rose.png
+│   │       ├── sky.png
+│   │       ├── slate.png
+│   │       ├── tan.png
+│   │       ├── teal.png
+│   │       ├── walnut.png
+│   │       ├── white.png
+│   │       └── yellow.png
+│   ├── head
+│   │   ├── alien
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── boarman
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── frankenstein
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── goblin
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── human
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── jack
+│   │   │   └── jack.png
+│   │   ├── lizard
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── minotaur
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── mouse
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── orc
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── pig
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── rabbit
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── rat
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── sheep
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── skeleton
+│   │   │   └── skeleton.png
+│   │   ├── troll
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── vampire
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── wartotaur
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   ├── wolf
+│   │   │   ├── amber.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bright_green.png
+│   │   │   ├── bronze.png
+│   │   │   ├── brown.png
+│   │   │   ├── dark_green.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── light.png
+│   │   │   ├── olive.png
+│   │   │   ├── pale_green.png
+│   │   │   ├── taupe.png
+│   │   │   ├── zombie.png
+│   │   │   └── zombie_green.png
+│   │   └── zombie
+│   │       ├── amber.png
+│   │       ├── black.png
+│   │       ├── blue.png
+│   │       ├── bright_green.png
+│   │       ├── bronze.png
+│   │       ├── brown.png
+│   │       ├── dark_green.png
+│   │       ├── fur_black.png
+│   │       ├── fur_brown.png
+│   │       ├── fur_copper.png
+│   │       ├── fur_gold.png
+│   │       ├── fur_grey.png
+│   │       ├── fur_tan.png
+│   │       ├── fur_white.png
+│   │       ├── green.png
+│   │       ├── idle.png
+│   │       ├── lavender.png
+│   │       ├── light.png
+│   │       ├── olive.png
+│   │       ├── pale_green.png
+│   │       ├── taupe.png
+│   │       ├── zombie.png
+│   │       └── zombie_green.png
+│   ├── helmet
+│   │   ├── armet
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── barbarian
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── barbuta
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── bascinet
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── close
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── flattop
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── greathelm
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── horned
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── legion
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── mail
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── maximus
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── sugarloaf
+│   │   │   ├── base.png
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   └── xeon
+│   │       ├── base.png
+│   │       ├── brass.png
+│   │       ├── bronze.png
+│   │       ├── ceramic.png
+│   │       ├── copper.png
+│   │       ├── gold.png
+│   │       ├── idle.png
+│   │       ├── iron.png
+│   │       ├── silver.png
+│   │       └── steel.png
+│   ├── legs
+│   │   ├── armour
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── idle.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── cuffed
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── formal
+│   │   │   ├── base.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── formal_striped
+│   │   │   ├── base.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── fur
+│   │   │   ├── base.png
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── fur_black.png
+│   │   │   ├── fur_brown.png
+│   │   │   ├── fur_copper.png
+│   │   │   ├── fur_gold.png
+│   │   │   ├── fur_grey.png
+│   │   │   ├── fur_tan.png
+│   │   │   ├── fur_white.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── hose
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── leggings
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── leggings2
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── pantaloons
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── pants
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── pants2
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── idle.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   └── shorts
+│   │       ├── idle.png
+│   │       ├── lavender.png
+│   │       ├── leather.png
+│   │       ├── maroon.png
+│   │       ├── navy.png
+│   │       ├── orange.png
+│   │       ├── pink.png
+│   │       ├── purple.png
+│   │       ├── red.png
+│   │       ├── rose.png
+│   │       ├── sky.png
+│   │       ├── slate.png
+│   │       ├── tan.png
+│   │       ├── teal.png
+│   │       ├── walnut.png
+│   │       ├── white.png
+│   │       └── yellow.png
+│   ├── shoulders
+│   │   ├── epaulets
+│   │   │   ├── blue.png
+│   │   │   ├── bronze.png
+│   │   │   ├── gold.png
+│   │   │   ├── red.png
+│   │   │   ├── silver.png
+│   │   │   ├── teal.png
+│   │   │   └── yellow.png
+│   │   ├── leather
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   ├── legion
+│   │   │   ├── brass.png
+│   │   │   ├── bronze.png
+│   │   │   ├── ceramic.png
+│   │   │   ├── copper.png
+│   │   │   ├── gold.png
+│   │   │   ├── iron.png
+│   │   │   ├── silver.png
+│   │   │   └── steel.png
+│   │   ├── mantal
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── green.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   └── plate
+│   │       ├── brass.png
+│   │       ├── bronze.png
+│   │       ├── ceramic.png
+│   │       ├── copper.png
+│   │       ├── gold.png
+│   │       ├── iron.png
+│   │       ├── silver.png
+│   │       └── steel.png
+│   ├── torso
+│   │   ├── aprons
+│   │   │   ├── overalls
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   └── suspenders
+│   │   │       ├── black.png
+│   │   │       ├── blue.png
+│   │   │       ├── bluegray.png
+│   │   │       ├── brown.png
+│   │   │       ├── charcoal.png
+│   │   │       ├── forest.png
+│   │   │       ├── gray.png
+│   │   │       ├── green.png
+│   │   │       ├── idle.png
+│   │   │       ├── lavender.png
+│   │   │       ├── leather.png
+│   │   │       ├── maroon.png
+│   │   │       ├── navy.png
+│   │   │       ├── orange.png
+│   │   │       ├── pink.png
+│   │   │       ├── purple.png
+│   │   │       ├── red.png
+│   │   │       ├── rose.png
+│   │   │       ├── sky.png
+│   │   │       ├── slate.png
+│   │   │       ├── tan.png
+│   │   │       ├── teal.png
+│   │   │       ├── walnut.png
+│   │   │       ├── white.png
+│   │   │       └── yellow.png
+│   │   ├── armour
+│   │   │   ├── legion
+│   │   │   │   ├── base.png
+│   │   │   │   ├── brass.png
+│   │   │   │   ├── bronze.png
+│   │   │   │   ├── ceramic.png
+│   │   │   │   ├── copper.png
+│   │   │   │   ├── gold.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── iron.png
+│   │   │   │   ├── silver.png
+│   │   │   │   └── steel.png
+│   │   │   └── plate
+│   │   │       ├── base.png
+│   │   │       ├── brass.png
+│   │   │       ├── bronze.png
+│   │   │       ├── ceramic.png
+│   │   │       ├── copper.png
+│   │   │       ├── gold.png
+│   │   │       ├── idle.png
+│   │   │       ├── iron.png
+│   │   │       ├── silver.png
+│   │   │       └── steel.png
+│   │   ├── longsleeve
+│   │   │   ├── buttoned
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── polo
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── scoop
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── shirt
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── sleeves
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   └── vneck
+│   │   │       ├── black.png
+│   │   │       ├── blue.png
+│   │   │       ├── bluegray.png
+│   │   │       ├── brown.png
+│   │   │       ├── charcoal.png
+│   │   │       ├── forest.png
+│   │   │       ├── gray.png
+│   │   │       ├── green.png
+│   │   │       ├── idle.png
+│   │   │       ├── lavender.png
+│   │   │       ├── leather.png
+│   │   │       ├── maroon.png
+│   │   │       ├── navy.png
+│   │   │       ├── orange.png
+│   │   │       ├── pink.png
+│   │   │       ├── purple.png
+│   │   │       ├── red.png
+│   │   │       ├── rose.png
+│   │   │       ├── sky.png
+│   │   │       ├── slate.png
+│   │   │       ├── tan.png
+│   │   │       ├── teal.png
+│   │   │       ├── walnut.png
+│   │   │       ├── white.png
+│   │   │       └── yellow.png
+│   │   ├── shortsleeve
+│   │   │   ├── shortsleeve
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   ├── shortsleeve_cardigan
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   ├── shortsleeve_polo
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   ├── shortsleeves
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   ├── shortsleeves2
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   ├── tshirt
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   ├── tshirt_buttoned
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   ├── tshirt_scoop
+│   │   │   │   ├── female
+│   │   │   │   │   ├── black.png
+│   │   │   │   │   ├── blue.png
+│   │   │   │   │   ├── bluegray.png
+│   │   │   │   │   ├── brown.png
+│   │   │   │   │   ├── charcoal.png
+│   │   │   │   │   ├── forest.png
+│   │   │   │   │   ├── gray.png
+│   │   │   │   │   ├── green.png
+│   │   │   │   │   ├── idle.png
+│   │   │   │   │   ├── lavender.png
+│   │   │   │   │   ├── leather.png
+│   │   │   │   │   ├── maroon.png
+│   │   │   │   │   ├── navy.png
+│   │   │   │   │   ├── orange.png
+│   │   │   │   │   ├── pink.png
+│   │   │   │   │   ├── purple.png
+│   │   │   │   │   ├── red.png
+│   │   │   │   │   ├── rose.png
+│   │   │   │   │   ├── sky.png
+│   │   │   │   │   ├── slate.png
+│   │   │   │   │   ├── tan.png
+│   │   │   │   │   ├── teal.png
+│   │   │   │   │   ├── walnut.png
+│   │   │   │   │   ├── white.png
+│   │   │   │   │   └── yellow.png
+│   │   │   │   └── male
+│   │   │   │       ├── black.png
+│   │   │   │       ├── blue.png
+│   │   │   │       ├── bluegray.png
+│   │   │   │       ├── brown.png
+│   │   │   │       ├── charcoal.png
+│   │   │   │       ├── forest.png
+│   │   │   │       ├── gray.png
+│   │   │   │       ├── green.png
+│   │   │   │       ├── idle.png
+│   │   │   │       ├── lavender.png
+│   │   │   │       ├── leather.png
+│   │   │   │       ├── maroon.png
+│   │   │   │       ├── navy.png
+│   │   │   │       ├── orange.png
+│   │   │   │       ├── pink.png
+│   │   │   │       ├── purple.png
+│   │   │   │       ├── red.png
+│   │   │   │       ├── rose.png
+│   │   │   │       ├── sky.png
+│   │   │   │       ├── slate.png
+│   │   │   │       ├── tan.png
+│   │   │   │       ├── teal.png
+│   │   │   │       ├── walnut.png
+│   │   │   │       ├── white.png
+│   │   │   │       └── yellow.png
+│   │   │   └── tshirt_vneck
+│   │   │       ├── female
+│   │   │       │   ├── black.png
+│   │   │       │   ├── blue.png
+│   │   │       │   ├── bluegray.png
+│   │   │       │   ├── brown.png
+│   │   │       │   ├── charcoal.png
+│   │   │       │   ├── forest.png
+│   │   │       │   ├── gray.png
+│   │   │       │   ├── green.png
+│   │   │       │   ├── idle.png
+│   │   │       │   ├── lavender.png
+│   │   │       │   ├── leather.png
+│   │   │       │   ├── maroon.png
+│   │   │       │   ├── navy.png
+│   │   │       │   ├── orange.png
+│   │   │       │   ├── pink.png
+│   │   │       │   ├── purple.png
+│   │   │       │   ├── red.png
+│   │   │       │   ├── rose.png
+│   │   │       │   ├── sky.png
+│   │   │       │   ├── slate.png
+│   │   │       │   ├── tan.png
+│   │   │       │   ├── teal.png
+│   │   │       │   ├── walnut.png
+│   │   │       │   ├── white.png
+│   │   │       │   └── yellow.png
+│   │   │       └── male
+│   │   │           ├── black.png
+│   │   │           ├── blue.png
+│   │   │           ├── bluegray.png
+│   │   │           ├── brown.png
+│   │   │           ├── charcoal.png
+│   │   │           ├── forest.png
+│   │   │           ├── gray.png
+│   │   │           ├── green.png
+│   │   │           ├── idle.png
+│   │   │           ├── lavender.png
+│   │   │           ├── leather.png
+│   │   │           ├── maroon.png
+│   │   │           ├── navy.png
+│   │   │           ├── orange.png
+│   │   │           ├── pink.png
+│   │   │           ├── purple.png
+│   │   │           ├── red.png
+│   │   │           ├── rose.png
+│   │   │           ├── sky.png
+│   │   │           ├── slate.png
+│   │   │           ├── tan.png
+│   │   │           ├── teal.png
+│   │   │           ├── walnut.png
+│   │   │           ├── white.png
+│   │   │           └── yellow.png
+│   │   ├── sleeveless
+│   │   │   ├── buttoned
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── polo
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   ├── shirt
+│   │   │   │   ├── black.png
+│   │   │   │   ├── blue.png
+│   │   │   │   ├── bluegray.png
+│   │   │   │   ├── brown.png
+│   │   │   │   ├── charcoal.png
+│   │   │   │   ├── forest.png
+│   │   │   │   ├── gray.png
+│   │   │   │   ├── green.png
+│   │   │   │   ├── idle.png
+│   │   │   │   ├── lavender.png
+│   │   │   │   ├── leather.png
+│   │   │   │   ├── maroon.png
+│   │   │   │   ├── navy.png
+│   │   │   │   ├── orange.png
+│   │   │   │   ├── pink.png
+│   │   │   │   ├── purple.png
+│   │   │   │   ├── red.png
+│   │   │   │   ├── rose.png
+│   │   │   │   ├── sky.png
+│   │   │   │   ├── slate.png
+│   │   │   │   ├── tan.png
+│   │   │   │   ├── teal.png
+│   │   │   │   ├── walnut.png
+│   │   │   │   ├── white.png
+│   │   │   │   └── yellow.png
+│   │   │   └── vneck
+│   │   │       ├── black.png
+│   │   │       ├── blue.png
+│   │   │       ├── bluegray.png
+│   │   │       ├── brown.png
+│   │   │       ├── charcoal.png
+│   │   │       ├── forest.png
+│   │   │       ├── gray.png
+│   │   │       ├── green.png
+│   │   │       ├── idle.png
+│   │   │       ├── lavender.png
+│   │   │       ├── leather.png
+│   │   │       ├── maroon.png
+│   │   │       ├── navy.png
+│   │   │       ├── orange.png
+│   │   │       ├── pink.png
+│   │   │       ├── purple.png
+│   │   │       ├── red.png
+│   │   │       ├── rose.png
+│   │   │       ├── sky.png
+│   │   │       ├── slate.png
+│   │   │       ├── tan.png
+│   │   │       ├── teal.png
+│   │   │       ├── walnut.png
+│   │   │       ├── white.png
+│   │   │       └── yellow.png
+│   │   ├── vest
+│   │   │   ├── black.png
+│   │   │   ├── blue.png
+│   │   │   ├── bluegray.png
+│   │   │   ├── brown.png
+│   │   │   ├── charcoal.png
+│   │   │   ├── forest.png
+│   │   │   ├── gray.png
+│   │   │   ├── gray_striped.png
+│   │   │   ├── green.png
+│   │   │   ├── green_striped.png
+│   │   │   ├── lavender.png
+│   │   │   ├── leather.png
+│   │   │   ├── maroon.png
+│   │   │   ├── navy.png
+│   │   │   ├── orange.png
+│   │   │   ├── pink.png
+│   │   │   ├── purple.png
+│   │   │   ├── red.png
+│   │   │   ├── rose.png
+│   │   │   ├── sky.png
+│   │   │   ├── slate.png
+│   │   │   ├── tan.png
+│   │   │   ├── teal.png
+│   │   │   ├── walnut.png
+│   │   │   ├── white.png
+│   │   │   └── yellow.png
+│   │   └── vest_open
+│   │       ├── black.png
+│   │       ├── blue.png
+│   │       ├── bluegray.png
+│   │       ├── brown.png
+│   │       ├── charcoal.png
+│   │       ├── forest.png
+│   │       ├── gray.png
+│   │       ├── green.png
+│   │       ├── lavender.png
+│   │       ├── leather.png
+│   │       ├── maroon.png
+│   │       ├── navy.png
+│   │       ├── orange.png
+│   │       ├── pink.png
+│   │       ├── purple.png
+│   │       ├── red.png
+│   │       ├── rose.png
+│   │       ├── sky.png
+│   │       ├── slate.png
+│   │       ├── tan.png
+│   │       ├── teal.png
+│   │       ├── walnut.png
+│   │       ├── white.png
+│   │       └── yellow.png
+│   └── waist
+│       ├── black.png
+│       ├── blue.png
+│       ├── bluegray.png
+│       ├── brown.png
+│       ├── charcoal.png
+│       ├── forest.png
+│       ├── gray.png
+│       ├── green.png
+│       ├── idle.png
+│       ├── lavender.png
+│       ├── leather.png
+│       ├── maroon.png
+│       ├── navy.png
+│       ├── orange.png
+│       ├── pink.png
+│       ├── purple.png
+│       ├── red.png
+│       ├── rose.png
+│       ├── sky.png
+│       ├── slate.png
+│       ├── tan.png
+│       ├── teal.png
+│       ├── walnut.png
+│       ├── white.png
+│       └── yellow.png
+├── assets_tree.txt
+├── avatar_manifest.json
+├── script.py
+└── tree.txt

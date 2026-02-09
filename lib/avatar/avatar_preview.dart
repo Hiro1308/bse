@@ -10,39 +10,68 @@ class AvatarPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const cols = 4;
-    const rows = 4;
-    const col = 0;              // izquierda
-    final row = cfg.facingRow;  // 0..3
-
+    const col = 0;
+    final row = cfg.facingRow.clamp(0, 3);
 
     Widget layer(String? p) {
       if (p == null || p.isEmpty) return const SizedBox.shrink();
       return SpriteCell(
         assetPath: p,
-        col: 0,
-        row: cfg.facingRow, // default 2
-        size: 200,
+        col: col,
+        row: row,
+        size: size, // ✅ antes estaba hardcodeado a 200
         cellWidthPx: 64,
         cellHeightPx: 64,
         insetPx: 1,
-      ); 
+      );
     }
 
-    // Importante: NO uses Transform.scale afuera sin clip.
+    // Orden recomendado (de atrás hacia adelante):
+    // 1) base body
+    // 2) legs/feet
+    // 3) torso/waist/clothes
+    // 4) arms/shoulders (arriba del body)
+    // 5) head + face
+    // 6) hair + beards/facial
+    // 7) hat/helmet
+    // 8) accessory (gafas/mask/etc)
+    //
+    // Addons: depende del pack. Si son "cola/alas" normalmente van atrás del torso
+    // pero por ahora los dejo relativamente abajo (después del bodyBase).
     return SizedBox(
       width: size,
       height: size,
       child: Stack(
         alignment: Alignment.center,
         children: [
+          // Base
           layer(cfg.bodyBase),
+
+          // Lower body
+          layer(cfg.legs),
+          layer(cfg.feet),
+
+          // Torso/waist/clothes (si ya los tenés en cfg)
+          //layer(cfg.torso),
+          layer(cfg.waist),
+          layer(cfg.clothes),
+
+          // Arms & shoulders (✅ arriba del cuerpo)
+          layer(cfg.arms),
+          layer(cfg.shoulders),
+
+          // Head + face
           layer(cfg.head),
           layer(cfg.eyes),
+
+          // Hair / facial hair
           layer(cfg.hair),
-          layer(cfg.clothes),
-          layer(cfg.accessory),
-          ...cfg.bodyAddons.map(layer),
+          layer(cfg.beards),
+          layer(cfg.facial),
+
+          // Headwear
+          layer(cfg.hat),
+          layer(cfg.helmet),
         ],
       ),
     );

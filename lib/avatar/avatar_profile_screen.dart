@@ -21,40 +21,68 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadEnsureOnce();
   }
 
-  Future<void> _load() async {
+  /// 🔒 Crea y guarda el default SOLO si no existe config
+  Future<void> _loadEnsureOnce() async {
     final c = await AvatarAssets.load();
-    final loadedCfg = await AvatarStorage.loadConfig();
+
+    var loadedCfg = await AvatarStorage.loadConfig();
     final imgPath = await AvatarStorage.loadAvatarImagePath();
 
-    // config default si no existe
-    final defaultCfg = loadedCfg ?? _defaultConfig(c);
+    // 1) si no existe config -> crear default y guardar
+    if (loadedCfg == null) {
+      loadedCfg = _defaultConfig(c);
+      await AvatarStorage.saveConfig(loadedCfg);
+    } else {
+      // 2) MIGRACIÓN: si existe pero viene sin head (viejo) -> setear default head y guardar
+      if (loadedCfg.head == null) {
+        final defaultHead =
+            _firstFromFlat(c.heads); // agarro el primer png de head real
+        if (defaultHead != null) {
+          loadedCfg = loadedCfg.copyWith(head: defaultHead);
+          await AvatarStorage.saveConfig(loadedCfg);
+        }
+      }
+    }
 
     setState(() {
       catalog = c;
-      cfg = defaultCfg;
+      cfg = loadedCfg;
       avatarImagePath = imgPath;
     });
   }
 
+  static String? _firstFromFlat(List<String> list) =>
+      list.isEmpty ? null : (list.toList()..sort()).first;
+
+  // ============================================================
+  // DEFAULT CONFIG (solo se usa la primera vez)
+  // ============================================================
+
   AvatarConfig _defaultConfig(AvatarCatalog c) {
-    final gender = "male";
-    final bodyIdle = c.bodyMaleIdle ?? "";
-    final bodyBase = (c.bodyMaleBases.isNotEmpty) ? c.bodyMaleBases.first : "";
+    final bodyIdle = c.bodyIdle ?? "";
+    final bodyBase = c.bodyBases.isNotEmpty ? c.bodyBases.first : "";
+    final defaultHead = _firstFromFlat(c.heads);
 
     return AvatarConfig(
-      bodyGender: gender,
+      bodyGender: "neutral",
       bodyIdle: bodyIdle,
       bodyBase: bodyBase,
-      bodyAddons: const [],
-      head: c.heads.isNotEmpty ? c.heads.first : "",
-      hair: c.hairs.isNotEmpty ? c.hairs.first : "",
-      eyes: c.eyes.isNotEmpty ? c.eyes.first : "",
-      clothes: c.clothes.isNotEmpty ? c.clothes.first : "",
-      accessory: c.accessories.isNotEmpty ? c.accessories.first : null,
-      skinColor: 0xFFF2C6A0, 
+      head: defaultHead,
+      hair: null,
+      arms: null,
+      legs: null,
+      feet: null,
+      shoulders: null,
+      hat: null,
+      helmet: null,
+      waist: null,
+      beards: null,
+      facial: null,
+      eyes: null,
+      clothes: null,
       facingRow: 2,
     );
   }
@@ -62,10 +90,13 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
   @override
   Widget build(BuildContext context) {
     if (catalog == null || cfg == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
     }
 
-    final hasFile = avatarImagePath != null && File(avatarImagePath!).existsSync();
+    final hasFile =
+        avatarImagePath != null && File(avatarImagePath!).existsSync();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Perfil (BSE)')),
@@ -73,7 +104,6 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // Avatar
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -81,23 +111,33 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
                 border: Border.all(color: Colors.white12),
               ),
               child: hasFile
-                  ? Image.file(File(avatarImagePath!), width: 200, height: 200, filterQuality: FilterQuality.none)
+                  ? Image.file(
+                      File(avatarImagePath!),
+                      width: 200,
+                      height: 200,
+                      filterQuality: FilterQuality.none,
+                    )
                   : AvatarPreview(cfg: cfg!, size: 200),
             ),
-
             const SizedBox(height: 16),
-
             FilledButton.icon(
+              icon: const Icon(Icons.edit),
+              label: const Text('Editar personaje'),
               onPressed: () async {
+                final stored = await AvatarStorage.loadConfig();
+                final initial = stored ?? cfg!; // fallback por si algo raro
+
                 final updated = await Navigator.push<AvatarConfig>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => AvatarEditorScreen(catalog: catalog!, initial: cfg!),
+                    builder: (_) => AvatarEditorScreen(
+                      catalog: catalog!,
+                      initial: initial,
+                    ),
                   ),
                 );
 
                 if (updated != null) {
-                  // recargar config + path
                   final imgPath = await AvatarStorage.loadAvatarImagePath();
                   setState(() {
                     cfg = updated;
@@ -105,8 +145,6 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
                   });
                 }
               },
-              icon: const Icon(Icons.edit),
-              label: const Text('Editar personaje'),
             ),
           ],
         ),

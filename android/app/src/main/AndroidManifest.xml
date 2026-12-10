@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Supabase y Google Fonts necesitan red -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="bse"
+        android:label="BSE"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -1,11 +1,11 @@
 {
-    "name": "bse",
-    "short_name": "bse",
+    "name": "BSE - Brownight Stake Equalizer",
+    "short_name": "BSE",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#3B2314",
+    "theme_color": "#3B2314",
+    "description": "Brownight Stake Equalizer: dividí gastos en grupo.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

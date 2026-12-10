@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../data/repos/friends_repo.dart';
+
+import 'package:bse/data/repos/friends_repo.dart';
+import 'package:bse/avatar/avatar_head_icon.dart';
+import 'package:bse/features/profile/user_profile_screen.dart';
+import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
 class FriendsScreen extends StatefulWidget {
   const FriendsScreen({super.key});
@@ -13,6 +17,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
   final emailCtrl = TextEditingController();
   bool loading = false;
   String? msg;
+  bool msgOk = true;
 
   late Future<List<Map<String, dynamic>>> incomingF;
   late Future<List<Map<String, dynamic>>> acceptedF;
@@ -41,7 +46,10 @@ class _FriendsScreenState extends State<FriendsScreen> {
     setState(() { loading = true; msg = null; });
     try {
       final res = await repo.sendRequestByEmail(email);
-      setState(() => msg = (res['ok'] == true) ? 'Solicitud enviada' : 'Error: ${res['error']}');
+      setState(() {
+        msgOk = res['ok'] == true;
+        msg = msgOk ? 'Solicitud enviada' : 'Error: ${res['error']}';
+      });
       setState(_refresh);
     } finally {
       setState(() => loading = false);
@@ -52,7 +60,10 @@ class _FriendsScreenState extends State<FriendsScreen> {
     setState(() { loading = true; msg = null; });
     try {
       final res = await repo.acceptRequest(id);
-      setState(() => msg = (res['ok'] == true) ? 'Amigo agregado' : 'Error: ${res['error']}');
+      setState(() {
+        msgOk = res['ok'] == true;
+        msg = msgOk ? 'Amigo agregado' : 'Error: ${res['error']}';
+      });
       setState(_refresh);
     } finally {
       setState(() => loading = false);
@@ -61,52 +72,76 @@ class _FriendsScreenState extends State<FriendsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Amigos')),
+    return PixelScaffold(
+      title: 'Amigos',
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(12, 16, 12, 32),
         children: [
-          TextField(
-            controller: emailCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Agregar por email',
-              prefixIcon: Icon(Icons.mail_outline),
+          PixelCard(
+            title: 'Invitar aventurero',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: emailCtrl,
+                  style: PixelFonts.body(),
+                  decoration: const InputDecoration(
+                    labelText: 'Agregar por email',
+                    prefixIcon: PixelFieldIcon(PixelGlyphs.mail),
+                  ),
+                  keyboardType: TextInputType.emailAddress,
+                  onSubmitted: (_) => _send(),
+                ),
+                const SizedBox(height: 12),
+                PixelButton(
+                  label: 'Enviar solicitud',
+                  expand: true,
+                  loading: loading,
+                  onPressed: loading ? null : _send,
+                ),
+              ],
             ),
-            keyboardType: TextInputType.emailAddress,
-            onSubmitted: (_) => _send(),
           ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: loading ? null : _send,
-              child: loading ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Enviar solicitud'),
+          if (msg != null)
+            PixelNotice(
+              msg!,
+              kind: msgOk ? PixelNoticeKind.success : PixelNoticeKind.error,
+              margin: const EdgeInsets.only(top: 12),
             ),
-          ),
-          if (msg != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(msg!)),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
 
-          Text('Solicitudes pendientes', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
+          const PixelSectionTitle('Solicitudes pendientes'),
           FutureBuilder(
             future: incomingF,
             builder: (context, snap) {
-              if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+              if (!snap.hasData) return const Center(child: PixelLoader());
               final items = snap.data!;
-              if (items.isEmpty) return const Text('No tenés solicitudes');
+              if (items.isEmpty) return const PixelNotice('No tenés solicitudes');
               return Column(
                 children: items.map((r) {
                   final id = r['id'] as String;
                   final prof = (r['profiles'] as Map?) ?? {};
                   final name = (prof['display_name'] ?? r['requester']).toString();
                   final email = (prof['email'] ?? '').toString();
-                  return Card(
-                    child: ListTile(
-                      title: Text(name),
-                      subtitle: email.isEmpty ? null : Text(email),
-                      trailing: FilledButton(
+                  return PixelCard(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.fromLTRB(12, 6, 10, 6),
+                    onTap: () => openUserProfile(context, (r['requester'] ?? '').toString()),
+                    child: PixelListTile(
+                      leading: UserHeadIcon(
+                        userId: (r['requester'] ?? '').toString(),
+                        name: name,
+                        size: 36,
+                      ),
+                      title: name,
+                      subtitle: email.isEmpty ? null : email,
+                      trailing: PixelButton(
+                        label: 'Aceptar',
+                        style: PixelStyle.herb,
+                        textSize: 8,
+                        depth: 3,
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                         onPressed: loading ? null : () => _accept(id),
-                        child: const Text('Aceptar'),
                       ),
                     ),
                   );
@@ -115,21 +150,30 @@ class _FriendsScreenState extends State<FriendsScreen> {
             },
           ),
 
-          const SizedBox(height: 18),
-          Text('Mis amigos', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
+          const SizedBox(height: 20),
+          const PixelSectionTitle('Mis amigos'),
           FutureBuilder(
             future: acceptedF,
             builder: (context, snap) {
-              if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+              if (!snap.hasData) return const Center(child: PixelLoader());
               final items = snap.data!;
-              if (items.isEmpty) return const Text('Todavía no tenés amigos aceptados');
+              if (items.isEmpty) {
+                return const PixelNotice('Todavía no tenés amigos aceptados');
+              }
               return Column(
                 children: items.map((f) {
-                  return Card(
-                    child: ListTile(
-                      title: Text((f['display_name'] ?? 'Amigo').toString()),
-                      subtitle: Text((f['email'] ?? '').toString()),
+                  return PixelCard(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.fromLTRB(10, 6, 12, 6),
+                    onTap: () => openUserProfile(context, (f['friend_id'] ?? '').toString()),
+                    child: PixelListTile(
+                      leading: UserHeadIcon(
+                        userId: (f['friend_id'] ?? '').toString(),
+                        name: (f['display_name'] ?? '').toString(),
+                        size: 36,
+                      ),
+                      title: (f['display_name'] ?? 'Amigo').toString(),
+                      subtitle: (f['email'] ?? '').toString(),
                     ),
                   );
                 }).toList(),

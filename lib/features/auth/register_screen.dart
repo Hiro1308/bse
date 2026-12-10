@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../data/repos/auth_repo.dart';
+
+import 'package:bse/data/repos/auth_repo.dart';
+import 'package:bse/features/login_screen.dart' show AuthLayout;
+import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -60,107 +63,93 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Crear cuenta')),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(
-              'Empecemos',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Creá una cuenta para armar grupos y cargar gastos.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).hintColor),
-            ),
-            const SizedBox(height: 20),
-
-            Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  TextFormField(
-                    controller: _name,
-                    textCapitalization: TextCapitalization.words,
-                    autofillHints: const [AutofillHints.name],
-                    decoration: const InputDecoration(
-                      labelText: 'Nombre',
-                      prefixIcon: Icon(Icons.person_outline),
-                    ),
-                    validator: (v) {
-                      final s = (v ?? '').trim();
-                      if (s.isEmpty) return 'Ingresá tu nombre';
-                      if (s.length < 2) return 'Nombre muy corto';
-                      return null;
-                    },
+    return PixelScaffold(
+      title: 'Crear cuenta',
+      showBack: false,
+      body: AuthLayout(
+        cardTitle: 'Empecemos',
+        intro: 'Creá una cuenta para armar grupos y cargar gastos.',
+        children: [
+          Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                TextFormField(
+                  controller: _name,
+                  textCapitalization: TextCapitalization.words,
+                  autofillHints: const [AutofillHints.name],
+                  style: PixelFonts.body(),
+                  decoration: const InputDecoration(
+                    labelText: 'Nombre',
+                    prefixIcon: PixelFieldIcon(PixelGlyphs.person),
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _email,
-                    keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      prefixIcon: Icon(Icons.mail_outline),
-                    ),
-                    validator: (v) {
-                      final s = (v ?? '').trim();
-                      if (s.isEmpty) return 'Ingresá tu email';
-                      if (!s.contains('@')) return 'Email inválido';
-                      return null;
-                    },
+                  validator: (v) {
+                    final s = (v ?? '').trim();
+                    if (s.isEmpty) return 'Ingresá tu nombre';
+                    if (s.length < 2) return 'Nombre muy corto';
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  style: PixelFonts.body(),
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    prefixIcon: PixelFieldIcon(PixelGlyphs.mail),
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _pass,
-                    obscureText: true,
-                    autofillHints: const [AutofillHints.newPassword],
-                    decoration: const InputDecoration(
-                      labelText: 'Contraseña',
-                      prefixIcon: Icon(Icons.lock_outline),
-                      helperText: 'Mínimo 6 caracteres',
-                    ),
-                    validator: (v) {
-                      final s = (v ?? '');
-                      if (s.isEmpty) return 'Ingresá una contraseña';
-                      if (s.length < 6) return 'Mínimo 6 caracteres';
-                      return null;
-                    },
-                    onFieldSubmitted: (_) => _register(),
+                  validator: (v) {
+                    final s = (v ?? '').trim();
+                    if (s.isEmpty) return 'Ingresá tu email';
+                    if (!s.contains('@')) return 'Email inválido';
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _pass,
+                  obscureText: true,
+                  autofillHints: const [AutofillHints.newPassword],
+                  style: PixelFonts.body(),
+                  decoration: const InputDecoration(
+                    labelText: 'Contraseña',
+                    prefixIcon: PixelFieldIcon(PixelGlyphs.lock),
+                    helperText: 'Mínimo 6 caracteres',
                   ),
-                ],
-              ),
+                  validator: (v) {
+                    final s = (v ?? '');
+                    if (s.isEmpty) return 'Ingresá una contraseña';
+                    if (s.length < 6) return 'Mínimo 6 caracteres';
+                    return null;
+                  },
+                  onFieldSubmitted: (_) => _register(),
+                ),
+              ],
             ),
-
-            const SizedBox(height: 12),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(_error!, style: const TextStyle(color: Colors.red)),
-              ),
-
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _loading ? null : _register,
-                child: _loading
-                    ? const SizedBox(
-                        height: 18, width: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Text('Crear cuenta'),
-              ),
+          ),
+          const SizedBox(height: 14),
+          if (_error != null)
+            PixelNotice(
+              _error!,
+              kind: PixelNoticeKind.error,
+              margin: const EdgeInsets.only(bottom: 12),
             ),
-
-            const SizedBox(height: 8),
-            TextButton(
+          PixelButton(
+            label: 'Crear cuenta',
+            expand: true,
+            loading: _loading,
+            onPressed: _loading ? null : _register,
+          ),
+          const SizedBox(height: 10),
+          Center(
+            child: TextButton(
               onPressed: _loading ? null : () => context.go('/login'),
               child: const Text('Ya tengo cuenta'),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

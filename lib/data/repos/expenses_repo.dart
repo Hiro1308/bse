@@ -4,7 +4,8 @@ class ExpensesRepo {
   Future<List<Map<String, dynamic>>> listExpenses(String groupId) async {
     final rows = await AppSupabase.client
         .from('expenses')
-        .select('id, description, total, currency, expense_date, paid_by, profiles:profiles!expenses_paid_by_fkey(display_name)')
+        .select(
+            'id, description, total, currency, expense_date, paid_by, profiles:profiles!expenses_paid_by_fkey(display_name)')
         .eq('group_id', groupId)
         .order('expense_date', ascending: false)
         .order('created_at', ascending: false);

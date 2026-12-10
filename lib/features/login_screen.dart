@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../data/repos/auth_repo.dart';
+
+import 'package:bse/data/repos/auth_repo.dart';
+import 'package:bse/shared/widgets/bse_logo.dart';
+import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -55,89 +58,130 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Ingresar')),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(
-              'Bienvenido',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Ingresá para ver tus grupos y gastos.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).hintColor),
-            ),
-            const SizedBox(height: 20),
-
-            Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  TextFormField(
-                    controller: _email,
-                    keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      prefixIcon: Icon(Icons.mail_outline),
-                    ),
-                    validator: (v) {
-                      final s = (v ?? '').trim();
-                      if (s.isEmpty) return 'Ingresá tu email';
-                      if (!s.contains('@')) return 'Email inválido';
-                      return null;
-                    },
+    return PixelScaffold(
+      title: 'Ingresar',
+      showBack: false,
+      body: AuthLayout(
+        cardTitle: 'Bienvenido',
+        intro: 'Ingresá para ver tus grupos y gastos.',
+        children: [
+          Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                TextFormField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  style: PixelFonts.body(),
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    prefixIcon: PixelFieldIcon(PixelGlyphs.mail),
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _pass,
-                    obscureText: true,
-                    autofillHints: const [AutofillHints.password],
-                    decoration: const InputDecoration(
-                      labelText: 'Contraseña',
-                      prefixIcon: Icon(Icons.lock_outline),
-                    ),
-                    validator: (v) {
-                      final s = (v ?? '');
-                      if (s.isEmpty) return 'Ingresá tu contraseña';
-                      if (s.length < 6) return 'Mínimo 6 caracteres';
-                      return null;
-                    },
-                    onFieldSubmitted: (_) => _login(),
+                  validator: (v) {
+                    final s = (v ?? '').trim();
+                    if (s.isEmpty) return 'Ingresá tu email';
+                    if (!s.contains('@')) return 'Email inválido';
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _pass,
+                  obscureText: true,
+                  autofillHints: const [AutofillHints.password],
+                  style: PixelFonts.body(),
+                  decoration: const InputDecoration(
+                    labelText: 'Contraseña',
+                    prefixIcon: PixelFieldIcon(PixelGlyphs.lock),
                   ),
-                ],
-              ),
+                  validator: (v) {
+                    final s = (v ?? '');
+                    if (s.isEmpty) return 'Ingresá tu contraseña';
+                    if (s.length < 6) return 'Mínimo 6 caracteres';
+                    return null;
+                  },
+                  onFieldSubmitted: (_) => _login(),
+                ),
+              ],
             ),
-
-            const SizedBox(height: 12),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(_error!, style: const TextStyle(color: Colors.red)),
-              ),
-
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _loading ? null : _login,
-                child: _loading
-                    ? const SizedBox(
-                        height: 18, width: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Text('Entrar'),
-              ),
+          ),
+          const SizedBox(height: 14),
+          if (_error != null)
+            PixelNotice(
+              _error!,
+              kind: PixelNoticeKind.error,
+              margin: const EdgeInsets.only(bottom: 12),
             ),
-
-            const SizedBox(height: 8),
-            TextButton(
+          PixelButton(
+            label: 'Entrar',
+            expand: true,
+            loading: _loading,
+            onPressed: _loading ? null : _login,
+          ),
+          const SizedBox(height: 10),
+          Center(
+            child: TextButton(
               onPressed: _loading ? null : () => context.go('/register'),
               child: const Text('Crear cuenta'),
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Layout compartido de login / registro: logo + card central.
+class AuthLayout extends StatelessWidget {
+  const AuthLayout({
+    super.key,
+    required this.cardTitle,
+    required this.intro,
+    required this.children,
+  });
+
+  final String cardTitle;
+  final String intro;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LayoutBuilder(
+                  builder: (context, c) => Center(
+                    child: BseLogo(width: c.maxWidth * 0.8),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                PixelCard(
+                  title: cardTitle,
+                  rivets: true,
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        intro,
+                        style: PixelFonts.body(size: 21, color: PixelColors.inkMuted),
+                      ),
+                      const SizedBox(height: 16),
+                      ...children,
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

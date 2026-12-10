@@ -1,7 +1,9 @@
 import 'package:bse/core/supabase.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../data/repos/groups_repo.dart';
+
+import 'package:bse/data/repos/groups_repo.dart';
+import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
 class CreateGroupScreen extends StatefulWidget {
   const CreateGroupScreen({super.key});
@@ -51,25 +53,38 @@ print('uid: ${AppSupabase.client.auth.currentUser?.id}');
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Crear grupo')),
+    return PixelScaffold(
+      title: 'Crear grupo',
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          TextField(
-            controller: _name,
-            decoration: const InputDecoration(labelText: 'Nombre del grupo'),
-          ),
-          const SizedBox(height: 12),
-          if (_error != null) Text(_error!, style: const TextStyle(color: Colors.red)),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: _loading ? null : _create,
-              child: _loading
-                  ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Text('Crear'),
+          PixelCard(
+            title: 'Nuevo grupo',
+            rivets: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: _name,
+                  style: PixelFonts.body(),
+                  decoration: const InputDecoration(labelText: 'Nombre del grupo'),
+                  onSubmitted: (_) => _loading ? null : _create(),
+                ),
+                const SizedBox(height: 14),
+                if (_error != null)
+                  PixelNotice(
+                    _error!,
+                    kind: PixelNoticeKind.error,
+                    margin: const EdgeInsets.only(bottom: 12),
+                  ),
+                PixelButton(
+                  label: 'Crear',
+                  glyph: PixelGlyphs.plus,
+                  expand: true,
+                  loading: _loading,
+                  onPressed: _loading ? null : _create,
+                ),
+              ],
             ),
           ),
         ],

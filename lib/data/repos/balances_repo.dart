@@ -2,12 +2,14 @@ import '../../core/supabase.dart';
 
 class BalancesRepo {
   Future<List<Map<String, dynamic>>> getGroupBalances(String groupId) async {
-    final res = await AppSupabase.client.rpc('get_group_balances', params: {'gid': groupId});
+    final res = await AppSupabase.client
+        .rpc('get_group_balances', params: {'gid': groupId});
     return (res as List).cast<Map<String, dynamic>>();
   }
 
   Future<List<Map<String, dynamic>>> getGroupDebts(String groupId) async {
-    final res = await AppSupabase.client.rpc('get_group_debts', params: {'gid': groupId});
+    final res = await AppSupabase.client
+        .rpc('get_group_debts', params: {'gid': groupId});
     return (res as List).cast<Map<String, dynamic>>();
   }
 
@@ -22,5 +24,4 @@ class BalancesRepo {
     );
     return (res as List).cast<Map<String, dynamic>>();
   }
-
 }

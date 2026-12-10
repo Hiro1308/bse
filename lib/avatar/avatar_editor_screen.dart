@@ -4,6 +4,11 @@ import 'avatar_capture.dart';
 import 'avatar_model.dart';
 import 'avatar_preview.dart';
 import 'avatar_storage.dart';
+import 'profile_backdrop.dart';
+import 'package:bse/data/repos/profile_repo.dart';
+import 'package:bse/shared/backgrounds.dart';
+import 'sprite_cell.dart';
+import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
 enum AvatarCategory { body, hair, eyes, clothes }
 
@@ -26,10 +31,14 @@ class AvatarEditorScreen extends StatefulWidget {
   final AvatarCatalog catalog;
   final AvatarConfig initial;
 
+  /// Fondo del perfil (null = blanco). Se guarda junto con el personaje.
+  final PixelBackground? initialBackground;
+
   const AvatarEditorScreen({
     super.key,
     required this.catalog,
     required this.initial,
+    this.initialBackground,
   });
 
   @override
@@ -38,7 +47,34 @@ class AvatarEditorScreen extends StatefulWidget {
 
 class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
   late AvatarConfig cfg;
+  PixelBackground? _background;
   final GlobalKey _repaintKey = GlobalKey();
+
+  // Fondos en orden de ciclo: blanco (null) y después todos.
+  static const List<PixelBackground?> _backgrounds = [
+    null,
+    ...PixelBackground.values,
+  ];
+
+  void _cycleBackground(int delta) {
+    final n = _backgrounds.length;
+    final i = _backgrounds.indexOf(_background);
+    setState(() => _background = _backgrounds[(i + delta + n) % n]);
+  }
+
+  Future<void> _openBackgroundPicker() async {
+    await showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => _BackgroundPicker(
+        selected: _background,
+        onSelect: (bg) {
+          Navigator.pop(sheetContext);
+          setState(() => _background = bg);
+        },
+      ),
+    );
+  }
 
   // ===== Deep selectors (Type + Item) =====
   String _hairType = '';
@@ -60,6 +96,7 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
   void initState() {
     super.initState();
     cfg = widget.initial;
+    _background = widget.initialBackground;
 
     _initHairFromConfig();
     _initHeadFromConfig();
@@ -92,9 +129,8 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
     for (final p in flat) {
       if (!p.startsWith(pref)) continue;
       final rest = p.substring(pref.length); // "<type>/file.png" OR deeper
-      final parts = rest.split('/')..removeWhere((e) => e.isEmpty);
-      if (parts.isEmpty) continue;
-      final type = parts.first; // the folder right under the dir
+      final type = _typeOfRest(rest);
+      if (type == null) continue;
       (out[type] ??= <String>[]).add(p);
     }
 
@@ -157,9 +193,18 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
     if (idx < 0) return null;
 
     final rest = path.substring(idx + marker.length); // "<type>/..."
+    return _typeOfRest(rest);
+  }
+
+  /// Tipo = todas las carpetas entre la parte y el archivo, así cada
+  /// subcarpeta es su propia categoría (ej. "glasses/nerd", "glasses/round").
+  /// Archivos sueltos directamente en la parte (ej. waist/black.png) van al
+  /// tipo "base".
+  static String? _typeOfRest(String rest) {
     final parts = rest.split('/')..removeWhere((e) => e.isEmpty);
     if (parts.isEmpty) return null;
-    return parts.first;
+    if (parts.length == 1) return 'base';
+    return parts.sublist(0, parts.length - 1).join('/');
   }
 
   // ============================================================
@@ -340,7 +385,7 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
   Map<String, List<String>> _helmetTypeMap() =>
       _typeMapFromPrefix(_clothesFlat, 'assets/avatar/helmet');
   Map<String, List<String>> _waistTypeMap() =>
-      _typeMapFromPrefix(_clothesFlat, 'assets/avatar/waist');
+      _typeMapFromPrefix(widget.catalog.waist, 'assets/avatar/waist');
 
   List<String> get _beardsFlat => widget.catalog.beards;
   List<String> get _facialFlat => widget.catalog.facial;
@@ -486,8 +531,13 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
   // UI helpers
   // ============================================================
 
-  static String _nicePath(String p) =>
-      p.split('/').last.replaceAll('.png', '').replaceAll('_', ' ');
+  /// Sin nombres: solo se muestra el contador "n/total". Únicamente cuando
+  /// no hay nada elegido se aclara "Ninguno".
+  static String _numLabel(List<String?> list, String? value) =>
+      (value == null || value.isEmpty) ? 'Ninguno' : '';
+
+  static String _typeNum(List<String> types, String type) =>
+      type.isEmpty ? 'Ninguno' : '';
 
   static int _indexOf(List<String> list, String v) =>
       list.indexOf(v).clamp(0, list.isEmpty ? 0 : list.length - 1);
@@ -536,7 +586,7 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
     final hairBucket =
         _hairType.isEmpty ? const <String>[] : _bucketOf(hairMap, _hairType);
     final hairListNullable = <String?>[null, ...hairBucket];
-    final hairItemValue = cfg.hair == null ? 'None' : _nicePath(cfg.hair!);
+    final hairItemValue = _numLabel(hairListNullable, cfg.hair);
     final hairItemCountText = hairListNullable.length <= 1
         ? "0/0"
         : "${_indexOfNullable(hairListNullable, cfg.hair) + 1}/${hairListNullable.length}";
@@ -546,9 +596,10 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
     final headTypes = _typesOf(headMap);
     final headBucket =
         _headType.isEmpty ? const <String>[] : _bucketOf(headMap, _headType);
-    final headListNullable = <String?>[null, ...headBucket];
-    final headItemValue = cfg.head == null ? 'None' : _nicePath(cfg.head!);
-    final headItemCountText = headListNullable.length <= 1
+    // Head es obligatorio: sin opción null en el ciclo.
+    final headListNullable = <String?>[...headBucket];
+    final headItemValue = _numLabel(headListNullable, cfg.head);
+    final headItemCountText = headListNullable.isEmpty
         ? "0/0"
         : "${_indexOfNullable(headListNullable, cfg.head) + 1}/${headListNullable.length}";
 
@@ -560,7 +611,7 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
 
 // ahora nullable como hair/head/otros
     final eyesListNullable = <String?>[null, ...eyesBucket];
-    final eyesItemValue = cfg.eyes == null ? 'None' : _nicePath(cfg.eyes!);
+    final eyesItemValue = _numLabel(eyesListNullable, cfg.eyes);
     final eyesCountText = eyesListNullable.length <= 1
         ? "0/0"
         : "${_indexOfNullable(eyesListNullable, cfg.eyes) + 1}/${eyesListNullable.length}";
@@ -574,7 +625,7 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
       final types = _typesOf(map);
       final bucket = type.isEmpty ? const <String>[] : _bucketOf(map, type);
       final list = <String?>[null, ...bucket];
-      final v = value == null ? 'None' : _nicePath(value);
+      final v = _numLabel(list, value);
       final count = list.length <= 1
           ? "0/0"
           : "${_indexOfNullable(list, value) + 1}/${list.length}";
@@ -598,35 +649,95 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
     final beardsD = deepNullable(_beardsType, _beardsTypeMap(), cfg.beards);
     final facialD = deepNullable(_facialType, _facialTypeMap(), cfg.facial);
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Creador de personaje')),
+    return PixelScaffold(
+      title: 'Creador de personaje',
+      bottomBar: PixelButton(
+        glyph: PixelGlyphs.save,
+        label: 'Guardar como foto de perfil',
+        expand: true,
+        onPressed: () async {
+          final png = await capturePng(_repaintKey, pixelRatio: 4);
+          await AvatarStorage.saveAvatarImageLocally(png);
+          await AvatarStorage.saveConfig(cfg);
+          try {
+            await ProfileRepo().updateMyBackground(_background);
+          } catch (_) {
+            // Sin red: queda guardado local (updateMyBackground lo guarda
+            // antes de subirlo).
+          }
+
+          if (!context.mounted) return;
+          Navigator.pop(context, cfg);
+        },
+      ),
       body: Column(
         children: [
-          const SizedBox(height: 12),
-          Center(
-            child: RepaintBoundary(
-              key: _repaintKey,
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: Colors.white12),
-                ),
-                child: AvatarPreview(cfg: cfg, size: 200),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              PixelIconButton(
+                glyph: PixelGlyphs.arrowLeft,
+                tooltip: 'Girar',
+                size: 44,
+                onPressed: () => setState(() =>
+                    cfg = cfg.copyWith(facingRow: (cfg.facingRow - 1 + 4) % 4)),
               ),
-            ),
+              const SizedBox(width: 12),
+              PixelCard(
+                style: PixelStyle.wood,
+                rivets: true,
+                padding: const EdgeInsets.all(12),
+                child: PixelSlot(
+                  padding: EdgeInsets.zero,
+                  child: ProfileBackdrop(
+                    background: _background,
+                    // Solo el personaje se captura (fondo transparente).
+                    child: RepaintBoundary(
+                      key: _repaintKey,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: AvatarPreview(cfg: cfg, size: 192),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              PixelIconButton(
+                glyph: PixelGlyphs.arrowRight,
+                tooltip: 'Girar',
+                size: 44,
+                onPressed: () => setState(() =>
+                    cfg = cfg.copyWith(facingRow: (cfg.facingRow + 1) % 4)),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               children: [
-                // Body (NO clear)  <-- acá estaba el bug: estabas limpiando hair 🤦‍♂️
+                // Fondo del perfil (antes que body y cabeza)
                 _RowSingle(
-                  child: _MiniCycle(
+                  child: PixelCycleControl(
+                    label: 'Fondo',
+                    value: _background == null ? 'Blanco' : '',
+                    countText:
+                        '${_backgrounds.indexOf(_background) + 1}/${_backgrounds.length}',
+                    onPrev: () => _cycleBackground(-1),
+                    onNext: () => _cycleBackground(1),
+                    onTap: _openBackgroundPicker,
+                    showClear: _background != null,
+                    onClear: () => setState(() => _background = null),
+                  ),
+                ),
+
+                // Body (NO clear)
+                _RowSingle(
+                  child: PixelCycleControl(
                     label: 'Body',
-                    value:
-                        cfg.bodyBase.isEmpty ? 'None' : _nicePath(cfg.bodyBase),
+                    value: _numLabel(bodyList, cfg.bodyBase),
                     countText: bodyList.isEmpty
                         ? "0/0"
                         : "${_indexOf(bodyList, cfg.bodyBase) + 1}/${bodyList.length}",
@@ -659,10 +770,10 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
 
                 // Head (NO clear)
                 _RowSingle(
-                  child: _MiniDeepTypeItem(
+                  child: PixelDeepPickerControl(
                     title: 'Head',
                     typeLabel: 'Head type',
-                    typeValue: _headType.isEmpty ? 'None' : _headType,
+                    typeValue: _typeNum(headTypes, _headType),
                     typeCountText: headTypes.isEmpty
                         ? "0/0"
                         : "${(headTypes.indexOf(_headType).clamp(0, headTypes.length - 1)) + 1}/${headTypes.length}",
@@ -701,10 +812,10 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
 
                 // Hair (clear -> None)
                 _RowSingle(
-                  child: _MiniDeepTypeItem(
+                  child: PixelDeepPickerControl(
                     title: 'Hair',
                     typeLabel: 'Hair type',
-                    typeValue: _hairType.isEmpty ? 'None' : _hairType,
+                    typeValue: _typeNum(hairTypes, _hairType),
                     typeCountText: hairTypes.isEmpty
                         ? "0/0"
                         : "${(hairTypes.indexOf(_hairType).clamp(0, hairTypes.length - 1)) + 1}/${hairTypes.length}",
@@ -738,7 +849,7 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
                         ? null
                         : () => _setHairItem(
                             _cycleNextNullable(hairListNullable, cfg.hair)),
-                    // ✅ agrega botón None (requiere que _MiniDeepTypeItem lo soporte)
+                    // ✅ agrega botón None (PixelDeepPickerControl)
                     showClear: true,
                     onClear: () =>
                         setState(() => cfg = cfg.copyWith(hair: null)),
@@ -747,10 +858,10 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
 
                 // Eyes (type + item) + clear (eyes usa "" como none)
                 _RowSingle(
-                  child: _MiniDeepTypeItem(
+                  child: PixelDeepPickerControl(
                     title: 'Eyes',
                     typeLabel: 'Eyes type',
-                    typeValue: _eyesType.isEmpty ? 'None' : _eyesType,
+                    typeValue: _typeNum(eyesTypes, _eyesType),
                     typeCountText: eyesTypes.isEmpty
                         ? "0/0"
                         : "${(eyesTypes.indexOf(_eyesType).clamp(0, eyesTypes.length - 1)) + 1}/${eyesTypes.length}",
@@ -1286,42 +1397,8 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
                   ),
                 ),
 
-                // Rotate (NO clear)
-                _RowSingle(
-                  child: _MiniCycle(
-                    label: 'Rotate',
-                    value: const [
-                      'Back',
-                      'Right',
-                      'Front',
-                      'Left'
-                    ][cfg.facingRow.clamp(0, 3)],
-                    countText: '${(cfg.facingRow.clamp(0, 3)) + 1}/4',
-                    onPrev: () => setState(() => cfg =
-                        cfg.copyWith(facingRow: (cfg.facingRow - 1 + 4) % 4)),
-                    onNext: () => setState(() =>
-                        cfg = cfg.copyWith(facingRow: (cfg.facingRow + 1) % 4)),
-                    onTap: null,
-                  ),
-                ),
-
                 const SizedBox(height: 10),
               ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: FilledButton.icon(
-              onPressed: () async {
-                final png = await capturePng(_repaintKey, pixelRatio: 4);
-                await AvatarStorage.saveAvatarImageLocally(png);
-                await AvatarStorage.saveConfig(cfg);
-
-                if (!mounted) return;
-                Navigator.pop(context, cfg);
-              },
-              icon: const Icon(Icons.save),
-              label: const Text('Guardar como foto de perfil'),
             ),
           ),
         ],
@@ -1342,10 +1419,10 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
     required bool? showClear,
     required VoidCallback? onClear,
   }) {
-    return _MiniDeepTypeItem(
+    return PixelDeepPickerControl(
       title: title,
       typeLabel: typeLabel,
-      typeValue: typeValue,
+      typeValue: _typeNum(data.types, typeValue == 'None' ? '' : typeValue),
       typeCountText: data.types.isEmpty
           ? "0/0"
           : "${(data.types.indexOf(typeValue).clamp(0, data.types.length - 1)) + 1}/${data.types.length}",
@@ -1411,24 +1488,56 @@ class _AvatarEditorScreenState extends State<AvatarEditorScreen> {
       ),
     );
   }
+}
 
-  Future<void> _openStripPickerNullable({
-    required String title,
-    required List<String?> items,
-    required String? selected,
-    required ValueChanged<String?> onSelect,
-  }) async {
-    await showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      builder: (_) => _StripPickerNullable(
-        title: title,
-        items: items,
-        selected: selected,
-        onSelect: (p) {
-          Navigator.pop(context);
-          onSelect(p);
-        },
+/// Grilla de miniaturas para elegir el fondo del perfil.
+class _BackgroundPicker extends StatelessWidget {
+  const _BackgroundPicker({required this.selected, required this.onSelect});
+
+  final PixelBackground? selected;
+  final ValueChanged<PixelBackground?> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    const options = _AvatarEditorScreenState._backgrounds;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Fondo', style: PixelFonts.title(size: 12)),
+            const SizedBox(height: 12),
+            Flexible(
+              child: GridView.count(
+                shrinkWrap: true,
+                crossAxisCount: 4,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                children: [
+                  for (final bg in options)
+                    GestureDetector(
+                      onTap: () => onSelect(bg),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: bg == selected
+                                ? PixelColors.gold
+                                : PixelColors.woodDark,
+                            width: bg == selected ? 4 : 2,
+                          ),
+                        ),
+                        child: ProfileBackdrop(
+                          background: bg,
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1451,211 +1560,27 @@ class _DeepData {
   });
 }
 
-// ===== Row single =====
+/// Fila del editor: panel de pergamino centrado con ancho acotado.
 class _RowSingle extends StatelessWidget {
   final Widget child;
   const _RowSingle({required this.child});
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, c) {
-        final maxW = c.maxWidth;
-        final contentW = (maxW * 0.92).clamp(280.0, 520.0);
-
-        return Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: contentW),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              margin: const EdgeInsets.symmetric(vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.white12),
-              ),
-              child: Center(child: child),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-// ===== Deep selector: Type + Item =====
-class _MiniDeepTypeItem extends StatelessWidget {
-  final String title;
-
-  final String typeLabel;
-  final String typeValue;
-  final String typeCountText;
-  final VoidCallback? onTypePrev;
-  final VoidCallback? onTypeNext;
-
-  final String itemLabel;
-  final String itemValue;
-  final String itemCountText;
-  final VoidCallback? onItemPrev;
-  final VoidCallback? onItemNext;
-
-  final bool showClear;
-  final VoidCallback? onClear;
-
-  const _MiniDeepTypeItem({
-    required this.title,
-    required this.typeLabel,
-    required this.typeValue,
-    required this.typeCountText,
-    required this.onTypePrev,
-    required this.onTypeNext,
-    required this.itemLabel,
-    required this.itemValue,
-    required this.itemCountText,
-    required this.onItemPrev,
-    required this.onItemNext,
-    this.showClear = false,
-    this.onClear,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
-        const SizedBox(height: 8),
-        _MiniCycle(
-          label: typeLabel,
-          value: typeValue,
-          countText: typeCountText,
-          onPrev: onTypePrev,
-          onNext: onTypeNext,
-          onTap: null,
-          showClear: showClear,
-          onClear: onClear,
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: PixelCard(
+          margin: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+          child: Center(child: child),
         ),
-        const SizedBox(height: 8),
-        _MiniCycle(
-          label: itemLabel,
-          value: itemValue,
-          countText: itemCountText,
-          onPrev: onItemPrev,
-          onNext: onItemNext,
-          onTap: null,
-        ),
-      ],
-    );
-  }
-}
-
-class _MiniCycle extends StatelessWidget {
-  final String label;
-  final String value;
-  final String countText;
-  final VoidCallback? onPrev;
-  final VoidCallback? onNext;
-  final VoidCallback? onTap;
-
-  /// NUEVO
-  final VoidCallback? onClear;
-  final bool showClear;
-
-  const _MiniCycle({
-    required this.label,
-    required this.value,
-    required this.countText,
-    required this.onPrev,
-    required this.onNext,
-    required this.onTap,
-    this.onClear,
-    this.showClear = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final content = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                onPressed: onPrev,
-                icon: const Icon(Icons.chevron_left),
-                splashRadius: 18,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
-              ),
-
-              const SizedBox(width: 6),
-
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 160),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(value,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center),
-                    const SizedBox(height: 2),
-                    Text(
-                      countText,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white.withOpacity(.55),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(width: 6),
-
-              IconButton(
-                onPressed: onNext,
-                icon: const Icon(Icons.chevron_right),
-                splashRadius: 18,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
-              ),
-
-              /// 🔴 BOTÓN NONE
-              if (showClear)
-                IconButton(
-                  onPressed: onClear,
-                  icon: const Icon(Icons.close),
-                  tooltip: 'None',
-                  splashRadius: 18,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 34, minHeight: 34),
-                ),
-            ],
-          ),
-        ],
       ),
     );
-
-    if (onTap == null) return Center(child: content);
-
-    return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: onTap,
-      child: Center(child: content),
-    );
   }
 }
 
-// ===== Pickers originales =====
+/// Picker horizontal tipo "inventario" (se abre tocando el valor de Body).
 class _StripPicker extends StatelessWidget {
   final String title;
   final List<String> items;
@@ -1672,124 +1597,45 @@ class _StripPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 190,
+      height: 200,
       child: Column(
         children: [
-          const SizedBox(height: 8),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 10),
+          Text(title.toUpperCase(), style: PixelFonts.title(size: 11)),
+          const SizedBox(height: 12),
           Expanded(
             child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               scrollDirection: Axis.horizontal,
               itemCount: items.length,
               separatorBuilder: (_, __) => const SizedBox(width: 10),
               itemBuilder: (_, i) {
                 final p = items[i];
                 final isSel = p == selected;
-                return InkWell(
-                  onTap: () => onSelect(p),
-                  child: Container(
-                    width: 86,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          width: isSel ? 2 : 1,
-                          color: isSel ? Colors.white : Colors.white24),
+                return Align(
+                  alignment: Alignment.topCenter,
+                  child: PixelCard(
+                    style: isSel ? PixelStyle.gold : PixelStyle.parchment,
+                    shadow: 3,
+                    padding: const EdgeInsets.all(4),
+                    onTap: () => onSelect(p),
+                    child: PixelSlot(
+                      padding: EdgeInsets.zero,
+                      child: SpriteCell(
+                        assetPath: p,
+                        col: 0,
+                        row: 2,
+                        size: 96,
+                        cellWidthPx: 64,
+                        cellHeightPx: 64,
+                      ),
                     ),
-                    child: Image.asset(p, filterQuality: FilterQuality.none),
                   ),
                 );
               },
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
         ],
-      ),
-    );
-  }
-}
-
-class _StripPickerNullable extends StatelessWidget {
-  final String title;
-  final List<String?> items;
-  final String? selected;
-  final ValueChanged<String?> onSelect;
-
-  const _StripPickerNullable({
-    required this.title,
-    required this.items,
-    required this.selected,
-    required this.onSelect,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 190,
-      child: Column(
-        children: [
-          const SizedBox(height: 8),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 10),
-          Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              scrollDirection: Axis.horizontal,
-              itemCount: items.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
-              itemBuilder: (_, i) {
-                final p = items[i];
-                final isSel = p == selected;
-                return InkWell(
-                  onTap: () => onSelect(p),
-                  child: Container(
-                    width: 86,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          width: isSel ? 2 : 1,
-                          color: isSel ? Colors.white : Colors.white24),
-                    ),
-                    child: p == null
-                        ? const Center(child: Text("None"))
-                        : Image.asset(p, filterQuality: FilterQuality.none),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-        ],
-      ),
-    );
-  }
-}
-
-class _ColorDot extends StatelessWidget {
-  final Color color;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _ColorDot(
-      {required this.color, required this.selected, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.only(left: 8),
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-          border: Border.all(
-              color: selected ? Colors.white : Colors.transparent, width: 2),
-        ),
       ),
     );
   }

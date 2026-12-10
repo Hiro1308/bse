@@ -13,6 +13,7 @@ import '../features/groups/group_detail_screen.dart';
 import '../features/expenses/create_expense_screen.dart';
 import '../features/friends/friends_screen.dart';
 import '../features/groups/add_members_screen.dart';
+import '../features/profile/user_profile_screen.dart';
 
 final authStateProvider = StreamProvider<AuthState>((ref) {
   return Supabase.instance.client.auth.onAuthStateChange;
@@ -50,6 +51,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/groups/:id/expense/create',
         builder: (_, s) => CreateExpenseScreen(groupId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/users/:id',
+        builder: (_, s) => UserProfileScreen(userId: s.pathParameters['id']!),
       ),
       GoRoute(
         path: '/avatar',

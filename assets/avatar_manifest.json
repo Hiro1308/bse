@@ -4328,6 +4328,222 @@
       "file": "white.png"
     },
     {
+      "path": "assets/avatar/hair/afro_tall/ash.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "ash.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/black.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "black.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/blonde.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "blonde.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/blue.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "blue.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/carrot.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "carrot.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/chestnut.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "chestnut.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/dark_brown.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "dark_brown.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/dark_gray.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "dark_gray.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/ginger.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "ginger.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/gold.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "gold.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/gray.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "gray.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/green.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "green.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/idle.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "idle.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/light_brown.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "light_brown.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/navy.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "navy.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/orange.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "orange.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/pink.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "pink.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/platinum.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "platinum.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/purple.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "purple.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/raven.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "raven.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/red.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "red.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/redhead.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "redhead.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/rose.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "rose.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/sandy.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "sandy.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/strawberry.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "strawberry.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/violet.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "violet.png"
+    },
+    {
+      "path": "assets/avatar/hair/afro_tall/white.png",
+      "parts": [
+        "hair",
+        "afro_tall"
+      ],
+      "file": "white.png"
+    },
+    {
       "path": "assets/avatar/hair/balding/ash.png",
       "parts": [
         "hair",

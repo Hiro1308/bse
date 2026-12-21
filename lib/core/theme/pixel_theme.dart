@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../shared/widgets/pixel/pixel_border.dart';
 import 'pixel_colors.dart';

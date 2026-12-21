@@ -1,0 +1,11 @@
+[mcp_servers.supabase]
+command = "cmd"
+args = [
+    "/c",
+    "npx",
+    "-y",
+    "@supabase/mcp-server-supabase@latest",
+    "--read-only",
+    "--project-ref=jpszjctynaenyiipnodf",
+]
+env_vars = ["SUPABASE_ACCESS_TOKEN"]

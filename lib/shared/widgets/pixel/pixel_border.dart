@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Rectángulo con esquinas escalonadas (dos escalones de [step] px),
 /// la forma base de todos los paneles y botones pixel.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/pixel_colors.dart';
 import '../../../core/theme/pixel_typography.dart';
@@ -15,6 +15,7 @@ class PixelCard extends StatefulWidget {
     this.padding = const EdgeInsets.all(14),
     this.margin,
     this.onTap,
+    this.onLongPress,
     this.shadow = 4,
     this.rivets = false,
     this.title,
@@ -26,6 +27,9 @@ class PixelCard extends StatefulWidget {
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry? margin;
   final VoidCallback? onTap;
+
+  /// Toque largo (por ejemplo, para un menú de opciones).
+  final VoidCallback? onLongPress;
 
   /// Profundidad de la sombra dura.
   final double shadow;
@@ -113,6 +117,7 @@ class _PixelCardState extends State<PixelCard> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: widget.onTap,
+            onLongPress: widget.onLongPress,
             child: card,
           ),
         ),

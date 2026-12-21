@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:bse/avatar/avatar_profile_screen.dart';
 import 'package:bse/features/login_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -39,6 +39,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),
       GoRoute(path: '/groups', builder: (_, __) => const GroupsScreen()),
       GoRoute(path: '/groups/create', builder: (_, __) => const CreateGroupScreen()),
+      GoRoute(
+        path: '/groups/archived',
+        builder: (_, __) => const GroupsScreen(archived: true),
+      ),
       GoRoute(path: '/friends', builder: (_, __) => const FriendsScreen()),
       GoRoute(
         path: '/groups/:id/members/add',
@@ -51,6 +55,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/groups/:id/expense/create',
         builder: (_, s) => CreateExpenseScreen(groupId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/groups/:id/expense/:eid/edit',
+        builder: (_, s) => CreateExpenseScreen(
+          groupId: s.pathParameters['id']!,
+          expenseId: s.pathParameters['eid']!,
+        ),
       ),
       GoRoute(
         path: '/users/:id',

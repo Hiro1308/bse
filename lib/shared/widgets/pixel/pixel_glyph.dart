@@ -209,6 +209,19 @@ abstract final class PixelGlyphs {
     '.#######.',
   ];
 
+  /// Cofre (archivar).
+  static const chest = [
+    '.########.',
+    '#........#',
+    '#........#',
+    '##########',
+    '#...##...#',
+    '#...##...#',
+    '#........#',
+    '#........#',
+    '##########',
+  ];
+
   /// Flechas en círculo (actualizar).
   static const refresh = [
     '...####.#.',

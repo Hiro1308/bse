@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:bse/data/repos/friends_repo.dart';
 import 'package:bse/avatar/avatar_head_icon.dart';

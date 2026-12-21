@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:bse/avatar/avatar_head_icon.dart';
 import 'package:bse/features/profile/user_profile_screen.dart';
 import 'group_tasks_section.dart';
+import 'guests.dart';
+import 'package:bse/features/expenses/expense_items.dart';
 import 'package:bse/core/format.dart';
 import 'package:bse/data/repos/balances_repo.dart';
 import 'package:bse/data/repos/expenses_repo.dart';
@@ -31,6 +33,8 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
   late Future<List<Map<String, dynamic>>> _expensesF;
   late Future<List<Map<String, dynamic>>> _balancesF;
   late Future<List<Map<String, dynamic>>> _membersF;
+  late Future<List<Map<String, dynamic>>> _guestsF;
+  late Future<List<Map<String, dynamic>>> _settlementsF;
   // Combinados una sola vez por recarga: si se crearan en build(), cada
   // setState (buscar, "Por persona", etc.) los recargaría y la lista
   // saltaría al principio.
@@ -40,6 +44,9 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
   // Personas desplegadas en "Por persona" (para la flecha arriba/abajo).
   final Set<String> _expandedPersons = {};
   String? _groupName;
+  String? _createdBy;
+  bool? _archived; // null mientras carga
+  bool _deleting = false;
 
   // filtros / agrupación de gastos
   bool groupByPerson = false;
@@ -52,13 +59,302 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
     _loadName();
   }
 
+  /// Archiva o desarchiva el grupo para todos sus miembros.
+  Future<void> _toggleArchived() async {
+    final archive = _archived != true;
+    final name = _groupName ?? 'el grupo';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(archive ? 'Archivar grupo' : 'Desarchivar grupo'),
+        content: Text(archive
+            ? '¿Archivar "$name"? Pasa a Archivados para todos los miembros. '
+                'No se borra nada y cualquiera lo puede desarchivar.'
+            : '¿Desarchivar "$name"? Vuelve a Mis grupos para todos.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(archive ? 'Archivar' : 'Desarchivar'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await groupsRepo.setArchived(widget.groupId, archive);
+      if (!mounted) return;
+      setState(() => _archived = archive);
+      _snack(archive
+          ? '"$name" archivado para todos'
+          : '"$name" vuelve a Mis grupos');
+    } catch (e) {
+      if (!mounted) return;
+      _snack('No se pudo ${archive ? 'archivar' : 'desarchivar'}: $e');
+    }
+  }
+
   Future<void> _loadName() async {
     try {
-      final name = await groupsRepo.getGroupName(widget.groupId);
-      if (!mounted || name == null) return;
-      setState(() => _groupName = name);
+      final group = await groupsRepo.getGroup(widget.groupId);
+      if (!mounted || group == null) return;
+      setState(() {
+        _groupName = group['name'] as String?;
+        _createdBy = group['created_by'] as String?;
+        _archived = group['archived_at'] != null;
+      });
     } catch (_) {
       // Si falla, queda el título genérico.
+    }
+  }
+
+  bool get _isCreator =>
+      _createdBy != null &&
+      _createdBy == Supabase.instance.client.auth.currentUser?.id;
+
+  Future<void> _deleteGroup() async {
+    final name = _groupName ?? 'este grupo';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Borrar grupo'),
+        content:
+            Text('¿Borrar "$name"? Se borran también sus miembros, invitados, '
+                'tareas, gastos y pagos. No se puede deshacer.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Borrar'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+
+    setState(() => _deleting = true);
+    try {
+      await groupsRepo.deleteGroup(widget.groupId);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Grupo "$name" borrado')));
+      // Volver a la lista (que se recarga al volver).
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/groups');
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _deleting = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('No se pudo borrar: $e')));
+    }
+  }
+
+  Future<void> _leaveGroup() async {
+    final name = _groupName ?? 'este grupo';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Salir del grupo'),
+        content: Text('¿Salir de "$name"? Tus gastos y tu saldo quedan en el '
+            'grupo (el resto puede marcar tus deudas como saldadas) y tus '
+            'tareas pendientes pasan a ser para todos.'
+            '${_isCreator ? ' El grupo pasa a otro miembro; si sos el último, se borra.' : ''}'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Salir'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+
+    setState(() => _deleting = true);
+    try {
+      final deleted = await groupsRepo.leaveGroup(widget.groupId);
+      if (!mounted) return;
+      _snack(deleted
+          ? 'Saliste de "$name" y se borró (eras el último)'
+          : 'Saliste de "$name"');
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/groups');
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _deleting = false);
+      _snack(e.toString().replaceFirst('Exception: ', ''));
+    }
+  }
+
+  /// Opciones al tocar un gasto: editar o borrar.
+  Future<void> _expenseOptions(Map<String, dynamic> e) async {
+    final id = (e['id'] ?? '').toString();
+    final desc = (e['description'] ?? 'Gasto').toString();
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(desc, style: PixelFonts.title(size: 12)),
+              const SizedBox(height: 4),
+              Text(Fmt.money((e['total'] as num?) ?? 0),
+                  style:
+                      PixelFonts.body(size: 20, color: PixelColors.inkMuted)),
+              const SizedBox(height: 10),
+              Flexible(child: _ExpenseDetailBody(expenseId: id)),
+              const SizedBox(height: 14),
+              PixelButton(
+                glyph: PixelGlyphs.edit,
+                label: 'Editar',
+                expand: true,
+                onPressed: () => Navigator.pop(ctx, 'edit'),
+              ),
+              const SizedBox(height: 8),
+              PixelButton(
+                glyph: PixelGlyphs.trash,
+                label: 'Borrar',
+                style: PixelStyle.danger,
+                expand: true,
+                onPressed: () => Navigator.pop(ctx, 'delete'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || choice == null || id.isEmpty) return;
+
+    if (choice == 'edit') {
+      await context.push('/groups/${widget.groupId}/expense/$id/edit');
+      if (mounted) setState(_refresh);
+      return;
+    }
+
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Borrar gasto'),
+        content: Text('¿Borrar "$desc"? Los saldos se recalculan. '
+            'No se puede deshacer.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Borrar'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await expensesRepo.deleteExpense(id);
+      if (!mounted) return;
+      _snack('Gasto "$desc" borrado');
+      setState(_refresh);
+    } catch (e) {
+      if (mounted) _snack('No se pudo borrar: $e');
+    }
+  }
+
+  Future<void> _undoSettlement(String id, String label) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Deshacer'),
+        content: Text('¿Deshacer "$label"? La deuda vuelve a aparecer.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Deshacer'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await balancesRepo.deleteSettlement(id);
+      if (!mounted) return;
+      setState(_refresh);
+    } catch (e) {
+      if (mounted) _snack('No se pudo deshacer: $e');
+    }
+  }
+
+  void _snack(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _addGuest() async {
+    final name = await askGuestName(context);
+    if (name == null || !mounted) return;
+    try {
+      await groupsRepo.addGuest(widget.groupId, name);
+      if (!mounted) return;
+      setState(_refresh);
+    } catch (e) {
+      if (mounted) _snack('No se pudo agregar: $e');
+    }
+  }
+
+  Future<void> _deleteGuest(String guestId, String name) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Quitar invitado'),
+        content: Text('¿Quitar a "$name" del grupo? Solo se puede si todavía '
+            'no tiene gastos ni pagos.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Quitar'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await groupsRepo.deleteGuest(guestId);
+      if (!mounted) return;
+      setState(_refresh);
+    } on PostgrestException catch (e) {
+      if (!mounted) return;
+      // 23503 = violación de FK: tiene gastos o pagos.
+      _snack(e.code == '23503'
+          ? '"$name" tiene gastos o pagos, no se puede quitar'
+          : 'No se pudo quitar: ${e.message}');
+    } catch (e) {
+      if (mounted) _snack('No se pudo quitar: $e');
     }
   }
 
@@ -66,6 +362,8 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
     _expensesF = expensesRepo.listExpenses(widget.groupId);
     _balancesF = balancesRepo.getGroupBalances(widget.groupId);
     _membersF = groupsRepo.listMembers(widget.groupId);
+    _guestsF = groupsRepo.listGuests(widget.groupId);
+    _settlementsF = balancesRepo.listSettlements(widget.groupId);
     _summaryF = Future.wait([_expensesF, _balancesF]);
     _balancesDebtsF =
         Future.wait([_balancesF, balancesRepo.getGroupDebts(widget.groupId)]);
@@ -81,6 +379,26 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
           glyph: PixelGlyphs.refresh,
           onPressed: () => setState(_refresh),
         ),
+        if (_archived != null)
+          PixelIconButton(
+            tooltip: _archived! ? 'Desarchivar grupo' : 'Archivar grupo',
+            glyph: PixelGlyphs.chest,
+            onPressed: _deleting ? null : _toggleArchived,
+          ),
+        if (_isCreator)
+          PixelIconButton(
+            tooltip: 'Borrar grupo',
+            glyph: PixelGlyphs.trash,
+            style: PixelStyle.danger,
+            onPressed: _deleting ? null : _deleteGroup,
+          ),
+        if (_createdBy != null)
+          PixelIconButton(
+            tooltip: 'Salir del grupo',
+            glyph: PixelGlyphs.logout,
+            style: PixelStyle.danger,
+            onPressed: _deleting ? null : _leaveGroup,
+          ),
       ],
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 16, 12, 32),
@@ -97,6 +415,12 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
           _BalancesByPersonCard(
             groupId: widget.groupId,
             dataFuture: _balancesDebtsF,
+            onPaid: () => setState(_refresh),
+          ),
+          const SizedBox(height: 14),
+          _SettlementsCard(
+            settlementsFuture: _settlementsF,
+            onUndo: _undoSettlement,
           ),
 
           const SizedBox(height: 14),
@@ -114,6 +438,21 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
             ),
           ),
           _MembersChips(membersFuture: _membersF),
+
+          const SizedBox(height: 14),
+          PixelSectionTitle(
+            'Invitados',
+            trailing: PixelButton(
+              glyph: PixelGlyphs.plus,
+              label: 'Invitado',
+              style: PixelStyle.parchment,
+              textSize: 8,
+              depth: 3,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              onPressed: _addGuest,
+            ),
+          ),
+          _GuestChips(guestsFuture: _guestsF, onTap: _deleteGuest),
 
           const SizedBox(height: 18),
           const PixelSectionTitle('Gastos'),
@@ -179,9 +518,15 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
               }
 
               String payerName(Map<String, dynamic> e) {
-                final who = (e['profiles'] as Map?)?['display_name'];
+                final who = (e['profiles'] as Map?)?['display_name'] ??
+                    (e['guest'] as Map?)?['name'];
                 return (who ?? 'Alguien').toString();
               }
+
+              bool payerIsGuest(Map<String, dynamic> e) =>
+                  e['paid_by_guest'] != null;
+              String payerId(Map<String, dynamic> e) =>
+                  (e['paid_by'] ?? e['paid_by_guest'] ?? '').toString();
 
               bool matchesFilters(Map<String, dynamic> e) {
                 if (query.isEmpty) return true;
@@ -205,17 +550,15 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
                       child: PixelListTile(
-                        leading: GestureDetector(
-                          onTap: () => openUserProfile(
-                              context, (e['paid_by'] ?? '').toString()),
-                          child: UserHeadIcon(
-                            userId: (e['paid_by'] ?? '').toString(),
-                            name: who,
-                            size: 36,
-                          ),
+                        leading: _ParticipantIcon(
+                          id: payerId(e),
+                          name: who,
+                          isGuest: payerIsGuest(e),
+                          size: 36,
                         ),
                         title: (e['description'] ?? 'Gasto').toString(),
                         subtitle: 'Pagó: $who',
+                        onTap: () => _expenseOptions(e),
                         trailing: Text(
                           Fmt.money(e['total'] ?? 0),
                           style: PixelFonts.display(size: 10),
@@ -259,10 +602,11 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                         size: 14,
                         color: PixelColors.woodLight,
                       ),
-                      leading: UserHeadIcon(
-                        userId: (list.first['paid_by'] ?? '').toString(),
+                      leading: _ParticipantIcon(
+                        id: payerId(list.first),
                         name: person,
-                        size: 32,
+                        isGuest: payerIsGuest(list.first),
+                        tappable: false,
                       ),
                       title: Text(person, style: PixelFonts.body(size: 23)),
                       subtitle: Text(
@@ -274,6 +618,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                       children: list.map((e) {
                         return PixelListTile(
                           dense: true,
+                          onTap: () => _expenseOptions(e),
                           title: (e['description'] ?? 'Gasto').toString(),
                           trailing: Text(
                             Fmt.money(e['total'] ?? 0),
@@ -434,9 +779,13 @@ class _BalancesByPersonCard extends StatelessWidget {
   /// [balances, deudas]
   final Future<List<dynamic>> dataFuture;
 
+  /// Se llama después de registrar un pago, para recargar saldos.
+  final VoidCallback onPaid;
+
   const _BalancesByPersonCard({
     required this.groupId,
     required this.dataFuture,
+    required this.onPaid,
   });
 
   @override
@@ -459,10 +808,14 @@ class _BalancesByPersonCard extends StatelessWidget {
 
         // Mapa uid -> nombre (desde balances)
         final nameById = <String, String>{};
+        final guestIds = <String>{};
+        final formerIds = <String>{};
         for (final b in balances) {
           final uid = b['user_id']?.toString();
           if (uid == null) continue;
           nameById[uid] = (b['display_name'] ?? 'User').toString();
+          if (b['is_guest'] == true) guestIds.add(uid);
+          if (b['is_former'] == true) formerIds.add(uid);
         }
 
         // Para cada persona, armamos lista "debe a" y "le deben"
@@ -523,14 +876,25 @@ class _BalancesByPersonCard extends StatelessWidget {
                             Expanded(
                               child: GestureDetector(
                                 behavior: HitTestBehavior.opaque,
-                                onTap: () => openUserProfile(context, uid),
+                                onTap: guestIds.contains(uid)
+                                    ? null
+                                    : () => openUserProfile(context, uid),
                                 child: Row(
                                   children: [
-                                    UserHeadIcon(
-                                        userId: uid, name: name, size: 32),
+                                    _ParticipantIcon(
+                                      id: uid,
+                                      name: name,
+                                      isGuest: guestIds.contains(uid),
+                                      tappable: false,
+                                    ),
                                     const SizedBox(width: 8),
                                     Expanded(
-                                      child: Text(name,
+                                      child: Text(
+                                          guestIds.contains(uid)
+                                              ? '$name (invitado)'
+                                              : formerIds.contains(uid)
+                                                  ? '$name (salió)'
+                                                  : name,
                                           style: PixelFonts.body(size: 23)),
                                     ),
                                   ],
@@ -566,7 +930,7 @@ class _BalancesByPersonCard extends StatelessWidget {
                                     child: PixelListTile(
                                       dense: true,
                                       title: l.name,
-                                      onTap: () {
+                                      onTap: () async {
                                         final isOwing =
                                             bal < 0; // esta persona "debe"
                                         final fromUser = isOwing
@@ -576,7 +940,8 @@ class _BalancesByPersonCard extends StatelessWidget {
                                             ? l.userId
                                             : uid; // a quien le deben
 
-                                        showModalBottomSheet(
+                                        final paid =
+                                            await showModalBottomSheet<bool>(
                                           context: context,
                                           showDragHandle: true,
                                           isScrollControlled: true,
@@ -584,12 +949,17 @@ class _BalancesByPersonCard extends StatelessWidget {
                                             groupId: groupId,
                                             fromUser: fromUser,
                                             toUser: toUser,
+                                            fromIsGuest:
+                                                guestIds.contains(fromUser),
+                                            toIsGuest:
+                                                guestIds.contains(toUser),
                                             fromName:
                                                 nameById[fromUser] ?? 'User',
                                             toName: nameById[toUser] ?? 'User',
                                             netAmount: l.amount,
                                           ),
                                         );
+                                        if (paid == true) onPaid();
                                       },
                                       trailing: Row(
                                         mainAxisSize: MainAxisSize.min,
@@ -687,10 +1057,62 @@ class _MembersChips extends StatelessWidget {
   }
 }
 
+class _GuestChips extends StatelessWidget {
+  final Future<List<Map<String, dynamic>>> guestsFuture;
+  final void Function(String guestId, String name) onTap;
+  const _GuestChips({required this.guestsFuture, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder(
+      future: guestsFuture,
+      builder: (context, snap) {
+        if (!snap.hasData && !snap.hasError) return const SizedBox.shrink();
+        if (snap.hasError) {
+          return PixelNotice('Error invitados: ${snap.error}',
+              kind: PixelNoticeKind.error);
+        }
+        final rows = snap.data ?? const [];
+        if (rows.isEmpty) {
+          return Text(
+            'Gente que no usa la app: podés sumarla a los gastos igual.',
+            style: PixelFonts.body(size: 19, color: PixelColors.inkMuted),
+          );
+        }
+        return Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: rows.map((r) {
+            final id = (r['id'] ?? '').toString();
+            final name = (r['name'] ?? 'Invitado').toString();
+            return GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => onTap(id, name),
+              child: PixelSlot(
+                padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GuestIcon(name: name, size: 28),
+                    const SizedBox(width: 6),
+                    Text(name, style: PixelFonts.body(size: 20)),
+                  ],
+                ),
+              ),
+            );
+          }).toList(),
+        );
+      },
+    );
+  }
+}
+
 class _DebtExplainSheet extends StatefulWidget {
   final String groupId;
   final String fromUser;
   final String toUser;
+  final bool fromIsGuest;
+  final bool toIsGuest;
   final String fromName;
   final String toName;
   final num netAmount;
@@ -699,6 +1121,8 @@ class _DebtExplainSheet extends StatefulWidget {
     required this.groupId,
     required this.fromUser,
     required this.toUser,
+    required this.fromIsGuest,
+    required this.toIsGuest,
     required this.fromName,
     required this.toName,
     required this.netAmount,
@@ -710,11 +1134,65 @@ class _DebtExplainSheet extends StatefulWidget {
 
 class _DebtExplainSheetState extends State<_DebtExplainSheet> {
   late final Future<List<Map<String, dynamic>>> _future;
+  final _repo = BalancesRepo();
+  bool _paying = false;
+
+  bool get _iOwe =>
+      !widget.fromIsGuest &&
+      widget.fromUser == Supabase.instance.client.auth.currentUser?.id;
+
+  /// Cualquier miembro del grupo puede marcar una deuda como saldada.
+  bool get _canPay => widget.netAmount > 0;
+
+  /// Registra un pago, o con [forgive] que el acreedor perdona la deuda.
+  Future<void> _pay({bool forgive = false}) async {
+    final debt = _iOwe
+        ? 'Le debés ${Fmt.money(widget.netAmount)} a ${widget.toName}.'
+        : '${widget.fromName} le debe ${Fmt.money(widget.netAmount)} '
+            'a ${widget.toName}.';
+    final amount = await showDialog<num>(
+      context: context,
+      builder: (_) => _PayDialog(
+        title: forgive ? 'Perdonar deuda' : 'Saldar deuda',
+        message: forgive
+            ? '$debt Lo que perdones se descuenta de la deuda sin que haya '
+                'un pago.'
+            : debt,
+        action: forgive ? 'Perdonar' : 'Saldar',
+        max: widget.netAmount,
+      ),
+    );
+    if (amount == null || !mounted) return;
+
+    setState(() => _paying = true);
+    try {
+      await _repo.paySettlement(
+        groupId: widget.groupId,
+        from: Participant(widget.fromUser, isGuest: widget.fromIsGuest),
+        to: Participant(widget.toUser, isGuest: widget.toIsGuest),
+        amount: amount,
+        forgiven: forgive,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(forgive
+              ? '${widget.toName} le perdonó ${Fmt.money(amount)} '
+                  'a ${widget.fromName}'
+              : 'Pago de ${Fmt.money(amount)} de ${widget.fromName} '
+                  'a ${widget.toName} registrado')));
+      Navigator.of(context).pop(true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _paying = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('No se pudo pagar: $e')));
+    }
+  }
 
   @override
   void initState() {
     super.initState();
-    final repo = BalancesRepo();
+    final repo = _repo;
 
     debugPrint(
         'PAIR DETAIL -> gid=${widget.groupId} a=${widget.fromUser} b=${widget.toUser}');
@@ -730,139 +1208,241 @@ class _DebtExplainSheetState extends State<_DebtExplainSheet> {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: FutureBuilder<List<Map<String, dynamic>>>(
-          future: _future,
-          builder: (context, snap) {
-            debugPrint(
-                'PAIR SNAP state=${snap.connectionState} hasData=${snap.hasData} hasError=${snap.hasError}');
-
-            if (snap.connectionState != ConnectionState.done) {
-              return const Padding(
-                padding: EdgeInsets.all(24),
-                child: Center(child: PixelLoader(color: PixelColors.goldDark)),
-              );
-            }
-
-            if (snap.hasError) {
-              return Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text('No pude cargar el detalle',
-                        style: PixelFonts.title(size: 11)),
-                    const SizedBox(height: 10),
-                    PixelNotice(snap.error.toString(),
-                        kind: PixelNoticeKind.error),
-                    const SizedBox(height: 14),
-                    PixelButton(
-                      label: 'Cerrar',
-                      expand: true,
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
-                ),
-              );
-            }
-
-            final rows = snap.data ?? const <Map<String, dynamic>>[];
-
-            if (rows.isEmpty) {
-              return Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Detalle', style: PixelFonts.title(size: 11)),
-                    const SizedBox(height: 10),
-                    const Text(
-                        'No hay items entre estas dos personas (o quedó neteado en 0).'),
-                  ],
-                ),
-              );
-            }
-
-            final owes = <Map<String, dynamic>>[];
-            final counter = <Map<String, dynamic>>[];
-
-            for (final r in rows) {
-              final fu = r['from_user']?.toString();
-              final tu = r['to_user']?.toString();
-              if (fu == widget.fromUser && tu == widget.toUser) {
-                owes.add(r);
-              } else if (fu == widget.toUser && tu == widget.fromUser) {
-                counter.add(r);
-              }
-            }
-
-            return ListView(
-              shrinkWrap: true,
-              children: [
-                Text('Detalle de deuda', style: PixelFonts.title(size: 12)),
-                const SizedBox(height: 8),
-                Text(
-                  '${widget.fromName} a ${widget.toName}',
-                  style: PixelFonts.body(size: 23),
-                ),
-                const SizedBox(height: 14),
-
-                // Monto protagonista
-                Center(
-                  child: PixelSlot(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 10),
-                    child: Column(
-                      children: [
-                        Text(
-                          Fmt.money(widget.netAmount),
-                          style:
-                              PixelFonts.display(size: 18, color: _owesColor),
-                        ),
-                        const SizedBox(height: 6),
-                        Text('Deuda neta',
-                            style: PixelFonts.body(
-                                size: 19, color: PixelColors.inkMuted)),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 18),
-
-                if (owes.isNotEmpty) ...[
-                  Text(
-                      'Gastos donde ${widget.toName} pagó y ${widget.fromName} participó',
-                      style: PixelFonts.body(
-                          size: 20, color: PixelColors.inkMuted)),
-                  const SizedBox(height: 6),
-                  ...owes.map((r) => _DebtExpenseRow(
-                        description: (r['description'] ?? 'Gasto').toString(),
-                        date: (r['expense_date'] ?? '').toString(),
-                        amount: (r['amount'] as num?) ?? 0,
-                        color: _owesColor,
-                      )),
-                ],
-
-                const SizedBox(height: 10),
-                if (counter.isNotEmpty) ...[
-                  Text(
-                      'Gastos donde ${widget.fromName} pagó y ${widget.toName} participó (compensa)',
-                      style: PixelFonts.body(
-                          size: 20, color: PixelColors.inkMuted)),
-                  const SizedBox(height: 6),
-                  ...counter.map((r) => _DebtExpenseRow(
-                        description: (r['description'] ?? 'Gasto').toString(),
-                        date: (r['expense_date'] ?? '').toString(),
-                        amount: (r['amount'] as num?) ?? 0,
-                        color: _owedColor,
-                      )),
-                ],
-              ],
-            );
-          },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(child: _detail()),
+            if (_canPay) ...[
+              const SizedBox(height: 12),
+              PixelButton(
+                glyph: PixelGlyphs.check,
+                label: _paying
+                    ? 'Pagando…'
+                    : _iOwe
+                        ? 'Pagar a ${widget.toName}'
+                        : 'Marcar como saldado',
+                style: PixelStyle.herb,
+                expand: true,
+                onPressed: _paying ? null : () => _pay(),
+              ),
+              const SizedBox(height: 8),
+              PixelButton(
+                glyph: PixelGlyphs.close,
+                label: 'Perdonar deuda',
+                style: PixelStyle.parchment,
+                expand: true,
+                onPressed: _paying ? null : () => _pay(forgive: true),
+              ),
+            ],
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _detail() {
+    return FutureBuilder<List<Map<String, dynamic>>>(
+      future: _future,
+      builder: (context, snap) {
+        debugPrint(
+            'PAIR SNAP state=${snap.connectionState} hasData=${snap.hasData} hasError=${snap.hasError}');
+
+        if (snap.connectionState != ConnectionState.done) {
+          return const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: PixelLoader(color: PixelColors.goldDark)),
+          );
+        }
+
+        if (snap.hasError) {
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text('No pude cargar el detalle',
+                    style: PixelFonts.title(size: 11)),
+                const SizedBox(height: 10),
+                PixelNotice(snap.error.toString(), kind: PixelNoticeKind.error),
+                const SizedBox(height: 14),
+                PixelButton(
+                  label: 'Cerrar',
+                  expand: true,
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final rows = snap.data ?? const <Map<String, dynamic>>[];
+
+        if (rows.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Detalle', style: PixelFonts.title(size: 11)),
+                const SizedBox(height: 10),
+                const Text(
+                    'No hay items entre estas dos personas (o quedó neteado en 0).'),
+              ],
+            ),
+          );
+        }
+
+        final owes = <Map<String, dynamic>>[];
+        final counter = <Map<String, dynamic>>[];
+
+        for (final r in rows) {
+          final fu = r['from_user']?.toString();
+          final tu = r['to_user']?.toString();
+          if (fu == widget.fromUser && tu == widget.toUser) {
+            owes.add(r);
+          } else if (fu == widget.toUser && tu == widget.fromUser) {
+            counter.add(r);
+          }
+        }
+
+        return ListView(
+          shrinkWrap: true,
+          children: [
+            Text('Detalle de deuda', style: PixelFonts.title(size: 12)),
+            const SizedBox(height: 8),
+            Text(
+              '${widget.fromName} a ${widget.toName}',
+              style: PixelFonts.body(size: 23),
+            ),
+            const SizedBox(height: 14),
+
+            // Monto protagonista
+            Center(
+              child: PixelSlot(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                child: Column(
+                  children: [
+                    Text(
+                      Fmt.money(widget.netAmount),
+                      style: PixelFonts.display(size: 18, color: _owesColor),
+                    ),
+                    const SizedBox(height: 6),
+                    Text('Deuda neta',
+                        style: PixelFonts.body(
+                            size: 19, color: PixelColors.inkMuted)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+
+            if (owes.isNotEmpty) ...[
+              Text(
+                  'Gastos donde ${widget.toName} pagó y ${widget.fromName} participó',
+                  style:
+                      PixelFonts.body(size: 20, color: PixelColors.inkMuted)),
+              const SizedBox(height: 6),
+              ...owes.map((r) => _DebtExpenseRow(
+                    description: (r['description'] ?? 'Gasto').toString(),
+                    date: (r['expense_date'] ?? '').toString(),
+                    amount: (r['amount'] as num?) ?? 0,
+                    color: _owesColor,
+                  )),
+            ],
+
+            const SizedBox(height: 10),
+            if (counter.isNotEmpty) ...[
+              Text(
+                  'Gastos donde ${widget.fromName} pagó y ${widget.toName} participó (compensa)',
+                  style:
+                      PixelFonts.body(size: 20, color: PixelColors.inkMuted)),
+              const SizedBox(height: 6),
+              ...counter.map((r) => _DebtExpenseRow(
+                    description: (r['description'] ?? 'Gasto').toString(),
+                    date: (r['expense_date'] ?? '').toString(),
+                    amount: (r['amount'] as num?) ?? 0,
+                    color: _owedColor,
+                  )),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Pide el monto a pagar (por defecto, toda la deuda; se permite parcial).
+class _PayDialog extends StatefulWidget {
+  final String title;
+  final String message;
+  final String action;
+  final num max;
+  const _PayDialog({
+    required this.title,
+    required this.message,
+    required this.action,
+    required this.max,
+  });
+
+  @override
+  State<_PayDialog> createState() => _PayDialogState();
+}
+
+class _PayDialogState extends State<_PayDialog> {
+  late final _ctrl = TextEditingController(text: widget.max.toStringAsFixed(2));
+  String? _error;
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final v = num.tryParse(_ctrl.text.trim().replaceAll(',', '.'));
+    if (v == null || v <= 0) {
+      setState(() => _error = 'Ingresá un monto mayor a 0');
+      return;
+    }
+    final amount = (v * 100).round() / 100;
+    if (amount > widget.max + 0.001) {
+      setState(() => _error = 'No puede superar ${Fmt.money(widget.max)}');
+      return;
+    }
+    Navigator.pop(context, amount);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.message),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _ctrl,
+            autofocus: true,
+            style: PixelFonts.body(),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(labelText: 'Monto', errorText: _error),
+            onSubmitted: (_) => _submit(),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancelar'),
+        ),
+        TextButton(onPressed: _submit, child: Text(widget.action)),
+      ],
     );
   }
 }
@@ -896,6 +1476,204 @@ class _DebtExpenseRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Cabeza del avatar (usuario, abre su perfil) o ícono de invitado.
+class _ParticipantIcon extends StatelessWidget {
+  const _ParticipantIcon({
+    required this.id,
+    required this.name,
+    required this.isGuest,
+    this.size = 32,
+    this.tappable = true,
+  });
+
+  final String id;
+  final String name;
+  final bool isGuest;
+  final double size;
+  final bool tappable;
+
+  @override
+  Widget build(BuildContext context) {
+    if (isGuest) return GuestIcon(name: name, size: size);
+    final icon = UserHeadIcon(userId: id, name: name, size: size);
+    if (!tappable) return icon;
+    return GestureDetector(
+      onTap: () => openUserProfile(context, id),
+      child: icon,
+    );
+  }
+}
+
+/// Historial de pagos y deudas perdonadas; cada uno se puede deshacer.
+class _SettlementsCard extends StatelessWidget {
+  const _SettlementsCard({
+    required this.settlementsFuture,
+    required this.onUndo,
+  });
+
+  final Future<List<Map<String, dynamic>>> settlementsFuture;
+  final void Function(String id, String label) onUndo;
+
+  static String _name(Map<String, dynamic> r, String side) {
+    final p = (r['${side}_p'] as Map?)?['display_name'];
+    final g = (r['${side}_g'] as Map?)?['name'];
+    return (p ?? g ?? 'Alguien').toString();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<Map<String, dynamic>>>(
+      future: settlementsFuture,
+      builder: (context, snap) {
+        if (!snap.hasData && !snap.hasError) return const SizedBox.shrink();
+        if (snap.hasError) {
+          return PixelNotice('Error pagos: ${snap.error}',
+              kind: PixelNoticeKind.error);
+        }
+        final rows = snap.data ?? const [];
+        if (rows.isEmpty) return const SizedBox.shrink();
+
+        return PixelCard(
+          title: 'Pagos y perdones',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final r in rows)
+                Builder(builder: (context) {
+                  final from = _name(r, 'from');
+                  final to = _name(r, 'to');
+                  final amount = (r['amount'] as num?) ?? 0;
+                  final forgiven = r['kind'] == 'forgiven';
+                  final label = forgiven
+                      ? '$to le perdonó ${Fmt.money(amount)} a $from'
+                      : '$from le pagó ${Fmt.money(amount)} a $to';
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: PixelSlot(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
+                      child: PixelListTile(
+                        dense: true,
+                        title: label,
+                        subtitle: (r['date'] ?? '').toString(),
+                        trailing: PixelIconButton(
+                          tooltip: 'Deshacer',
+                          glyph: PixelGlyphs.trash,
+                          style: PixelStyle.danger,
+                          size: 32,
+                          onPressed: () =>
+                              onUndo((r['id'] ?? '').toString(), label),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Detalle de un gasto: sus ítems (si se cargó por ítems) y cuánto le toca
+/// a cada uno.
+class _ExpenseDetailBody extends StatefulWidget {
+  const _ExpenseDetailBody({required this.expenseId});
+  final String expenseId;
+
+  @override
+  State<_ExpenseDetailBody> createState() => _ExpenseDetailBodyState();
+}
+
+class _ExpenseDetailBodyState extends State<_ExpenseDetailBody> {
+  late final Future<Map<String, dynamic>> _future =
+      ExpensesRepo().getExpense(widget.expenseId);
+
+  static String _name(Map m) => ((m['profiles'] as Map?)?['display_name'] ??
+          (m['group_guests'] as Map?)?['name'] ??
+          'Alguien')
+      .toString();
+
+  static Participant _who(Map m) {
+    final g = m['guest_id'] as String?;
+    return g != null
+        ? Participant(g, isGuest: true)
+        : Participant((m['user_id'] ?? '').toString());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _future,
+      builder: (context, snap) {
+        if (!snap.hasData && !snap.hasError) {
+          return const Padding(
+            padding: EdgeInsets.all(16),
+            child: Center(child: PixelLoader(color: PixelColors.goldDark)),
+          );
+        }
+        if (snap.hasError) {
+          return PixelNotice('No se pudo cargar el detalle: ${snap.error}',
+              kind: PixelNoticeKind.error);
+        }
+        final e = snap.data!;
+        final names = <Participant, String>{};
+        final shares = <(String, num)>[];
+        for (final raw in (e['expense_shares'] as List?) ?? const []) {
+          final m = raw as Map;
+          names[_who(m)] = _name(m);
+          shares.add((_name(m), (m['share'] as num?) ?? 0));
+        }
+        final items = <ExpenseItem>[];
+        for (final raw in (e['expense_items'] as List?) ?? const []) {
+          final it = raw as Map;
+          final assignees = <Participant>{};
+          for (final a
+              in (it['expense_item_participants'] as List?) ?? const []) {
+            final am = a as Map;
+            names[_who(am)] = _name(am);
+            assignees.add(_who(am));
+          }
+          items.add(ExpenseItem(
+            name: (it['name'] ?? '').toString(),
+            quantity: (it['quantity'] as num?) ?? 1,
+            total: (it['total'] as num?) ?? 0,
+            forEveryone: it['for_everyone'] != false,
+            assignees: assignees,
+          ));
+        }
+
+        return ListView(
+          shrinkWrap: true,
+          children: [
+            if (items.isNotEmpty) ...[
+              Text('Ítems', style: PixelFonts.title(size: 10)),
+              const SizedBox(height: 4),
+              for (final it in items)
+                ExpenseItemTile(item: it, nameOf: (p) => names[p] ?? 'Alguien'),
+              const SizedBox(height: 10),
+            ],
+            Text('A cada uno le toca', style: PixelFonts.title(size: 10)),
+            const SizedBox(height: 4),
+            for (final (name, share) in shares)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: Text(name, style: PixelFonts.body(size: 20))),
+                    Text(Fmt.money(share), style: PixelFonts.display(size: 9)),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:bse/avatar/avatar_head_icon.dart';
 import 'package:bse/data/repos/tasks_repo.dart';
@@ -175,7 +175,8 @@ class _GroupTasksSectionState extends State<GroupTasksSection> {
                       pending == 0
                           ? '¡Todo completado!'
                           : '$pending pendiente${pending == 1 ? '' : 's'} de ${tasks.length}',
-                      style: PixelFonts.body(size: 19, color: PixelColors.inkMuted),
+                      style: PixelFonts.body(
+                          size: 19, color: PixelColors.inkMuted),
                     ),
                   ),
                   for (var i = 0; i < visible.length; i++) ...[
@@ -256,9 +257,11 @@ class _TaskRow extends StatelessWidget {
                       t.text,
                       style: PixelFonts.body(
                         size: 22,
-                        color: t.isDone ? PixelColors.inkMuted : PixelColors.ink,
+                        color:
+                            t.isDone ? PixelColors.inkMuted : PixelColors.ink,
                       ).copyWith(
-                        decoration: t.isDone ? TextDecoration.lineThrough : null,
+                        decoration:
+                            t.isDone ? TextDecoration.lineThrough : null,
                         decorationColor: PixelColors.inkMuted,
                       ),
                     ),
@@ -270,9 +273,13 @@ class _TaskRow extends StatelessWidget {
                       children: [
                         Text('Para:', style: muted),
                         if (t.forEveryone)
-                          Text('Todos', style: muted.copyWith(color: PixelColors.woodLight))
+                          Text('Todos',
+                              style:
+                                  muted.copyWith(color: PixelColors.woodLight))
                         else
-                          _Person(id: t.assignedTo!, name: t.assignedName ?? 'Alguien'),
+                          _Person(
+                              id: t.assignedTo!,
+                              name: t.assignedName ?? 'Alguien'),
                       ],
                     ),
                     if (t.isDone) ...[
@@ -282,10 +289,15 @@ class _TaskRow extends StatelessWidget {
                         runSpacing: 2,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          const PixelGlyph(PixelGlyphs.check, size: 12, color: PixelColors.herbDark),
-                          Text('Completó:', style: muted.copyWith(color: PixelColors.herbDark)),
+                          const PixelGlyph(PixelGlyphs.check,
+                              size: 12, color: PixelColors.herbDark),
+                          Text('Completó:',
+                              style:
+                                  muted.copyWith(color: PixelColors.herbDark)),
                           if (t.completedBy != null)
-                            _Person(id: t.completedBy!, name: t.completedName ?? 'Alguien')
+                            _Person(
+                                id: t.completedBy!,
+                                name: t.completedName ?? 'Alguien')
                           else
                             Text('—', style: muted),
                         ],
@@ -445,7 +457,8 @@ class _TaskEditorSheetState extends State<_TaskEditorSheet> {
     final current = widget.task;
     if (current?.assignedTo != null &&
         !members.any((m) => m.id == current!.assignedTo)) {
-      members.add(TaskMember(current!.assignedTo!, current.assignedName ?? 'Ex miembro'));
+      members.add(TaskMember(
+          current!.assignedTo!, current.assignedName ?? 'Ex miembro'));
     }
 
     return Padding(
@@ -565,7 +578,9 @@ class _AllTasksSheetState extends State<_AllTasksSheet> {
       await widget.onToggle(t, done);
       await _refresh();
     } catch (e) {
-      if (mounted) setState(() => _error = 'No se pudo actualizar la tarea: $e');
+      if (mounted) {
+        setState(() => _error = 'No se pudo actualizar la tarea: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy.remove(t.id));
     }
@@ -594,12 +609,14 @@ class _AllTasksSheetState extends State<_AllTasksSheet> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text('Todas las tareas', style: PixelFonts.title(size: 12)),
+                    child: Text('Todas las tareas',
+                        style: PixelFonts.title(size: 12)),
                   ),
                   if (tasks != null)
                     Text(
                       '$pending/${tasks.length} pendientes',
-                      style: PixelFonts.body(size: 19, color: PixelColors.inkMuted),
+                      style: PixelFonts.body(
+                          size: 19, color: PixelColors.inkMuted),
                     ),
                 ],
               ),
@@ -614,7 +631,8 @@ class _AllTasksSheetState extends State<_AllTasksSheet> {
               child: tasks == null
                   ? const Center(child: PixelLoader())
                   : tasks.isEmpty
-                      ? const Center(child: PixelNotice('Todavía no hay tareas'))
+                      ? const Center(
+                          child: PixelNotice('Todavía no hay tareas'))
                       : ListView.separated(
                           controller: scroll,
                           padding: const EdgeInsets.fromLTRB(8, 0, 16, 24),

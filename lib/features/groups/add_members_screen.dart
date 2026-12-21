@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:bse/data/repos/friends_repo.dart';
 import 'package:bse/data/repos/group_members_repo.dart';
@@ -30,7 +30,10 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
   }
 
   Future<void> _add(String userId) async {
-    setState(() { loading = true; msg = null; });
+    setState(() {
+      loading = true;
+      msg = null;
+    });
     try {
       final res = await membersRepo.addMember(widget.groupId, userId);
       setState(() {
@@ -81,7 +84,8 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
                         label: 'Agregar',
                         textSize: 8,
                         depth: 3,
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 8),
                         onPressed: loading ? null : () => _add(uid),
                       ),
                     ),

@@ -1,5 +1,5 @@
 import 'package:bse/core/supabase.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:bse/data/repos/groups_repo.dart';
@@ -38,8 +38,8 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
 
     try {
       final s = AppSupabase.client.auth.currentSession;
-print('session: ${s?.accessToken.substring(0, 20)}');
-print('uid: ${AppSupabase.client.auth.currentUser?.id}');
+      print('session: ${s?.accessToken.substring(0, 20)}');
+      print('uid: ${AppSupabase.client.auth.currentUser?.id}');
 
       final id = await repo.createGroup(name: name);
       if (mounted) context.go('/groups/$id');
@@ -67,7 +67,8 @@ print('uid: ${AppSupabase.client.auth.currentUser?.id}');
                 TextField(
                   controller: _name,
                   style: PixelFonts.body(),
-                  decoration: const InputDecoration(labelText: 'Nombre del grupo'),
+                  decoration:
+                      const InputDecoration(labelText: 'Nombre del grupo'),
                   onSubmitted: (_) => _loading ? null : _create(),
                 ),
                 const SizedBox(height: 14),

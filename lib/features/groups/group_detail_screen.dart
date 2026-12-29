@@ -7,9 +7,11 @@ import 'package:bse/features/profile/user_profile_screen.dart';
 import 'group_tasks_section.dart';
 import 'guests.dart';
 import 'package:bse/features/expenses/expense_items.dart';
+import 'package:bse/features/friends/friend_balances.dart';
 import 'package:bse/core/format.dart';
 import 'package:bse/data/repos/balances_repo.dart';
 import 'package:bse/data/repos/expenses_repo.dart';
+import 'package:bse/data/repos/friend_balances_repo.dart';
 import 'package:bse/data/repos/groups_repo.dart';
 import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
@@ -51,6 +53,10 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
   /// Grupo directo: gastos solo entre dos amigos (se abre desde Amigos).
   /// Sin tareas, miembros, invitados, archivar ni borrar.
   bool _direct = false;
+
+  // Solo en grupos directos: el amigo y los saldos sumando todos los grupos.
+  String? _friendId;
+  Future<List<PersonBalance>>? _overallF;
 
   // filtros / agrupación de gastos
   bool groupByPerson = false;
@@ -118,6 +124,8 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
         final otherName = (other['profiles'] as Map?)?['display_name'];
         name = otherName == null ? 'Gastos entre amigos' : 'Vos y $otherName';
         if (!mounted) return;
+        _friendId = other['user_id']?.toString();
+        if (_friendId != null) _overallF = FriendBalancesRepo().listBalances();
       }
       setState(() {
         _direct = direct;
@@ -383,9 +391,10 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
     _membersF = groupsRepo.listMembers(widget.groupId);
     _guestsF = groupsRepo.listGuests(widget.groupId);
     _settlementsF = balancesRepo.listSettlements(widget.groupId);
-    _summaryF = Future.wait([_expensesF, _balancesF]);
-    _balancesDebtsF =
-        Future.wait([_balancesF, balancesRepo.getGroupDebts(widget.groupId)]);
+    final debtsF = balancesRepo.getGroupDebts(widget.groupId);
+    _summaryF = Future.wait([_expensesF, _balancesF, debtsF]);
+    _balancesDebtsF = Future.wait([_balancesF, debtsF]);
+    if (_friendId != null) _overallF = FriendBalancesRepo().listBalances();
   }
 
   @override
@@ -433,6 +442,18 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                 membersFuture: _membersF,
               ),
               const SizedBox(height: 18),
+            ],
+
+            // El total general va solo acá; en un grupo, solo lo del grupo.
+            if (_direct && _overallF != null) ...[
+              FriendOverallCard(
+                future: _overallF!,
+                friendId: _friendId!,
+                currentGroupId: widget.groupId,
+                onReturn: () => setState(_refresh),
+              ),
+              const SizedBox(height: 18),
+              const PixelSectionTitle('Solo entre ustedes'),
             ],
 
             _YourSummaryCard(dataFuture: _summaryF),
@@ -697,7 +718,7 @@ class _StatusCard extends StatelessWidget {
 
 /// CARD 1: Tu resumen
 class _YourSummaryCard extends StatelessWidget {
-  /// [gastos, balances]
+  /// [gastos, balances, deudas]
   final Future<List<dynamic>> dataFuture;
 
   const _YourSummaryCard({required this.dataFuture});
@@ -746,9 +767,14 @@ class _YourSummaryCard extends StatelessWidget {
 
         final yourBalance = (me == null) ? 0 : ((me['balance'] as num?) ?? 0);
 
-        // balance positivo = a favor (te deben)
-        final teDeben = yourBalance > 0 ? yourBalance : 0;
-        final tenesQuePoner = yourBalance < 0 ? yourBalance.abs() : 0;
+        // Suma de las deudas directas con cada uno (la resta es tu balance).
+        final debts =
+            (snap.data?[2] as List<Map<String, dynamic>>?) ?? const [];
+        num sumDebts(String side) => debts
+            .where((d) => uid != null && d[side]?.toString() == uid)
+            .fold<num>(0, (a, d) => a + ((d['amount'] as num?) ?? 0));
+        final teDeben = sumDebts('to_user');
+        final tenesQuePoner = sumDebts('from_user');
 
         return PixelCard(
           title: 'Tu resumen',
@@ -894,11 +920,21 @@ class _BalancesByPersonCard extends StatelessWidget {
                   final name = (b['display_name'] ?? 'User').toString();
                   final bal = (b['balance'] as num?) ?? 0;
 
-                  final lines = bal < 0
-                      ? (owesTo[uid] ?? const [])
-                      : (owedBy[uid] ?? const []);
-                  final title = bal < 0 ? 'Debe a' : 'Le deben';
-                  final lineColor = bal < 0 ? _owesColor : _owedColor;
+                  // Puede deberle a unos y que otros le deban a la vez.
+                  final sides = [
+                    (
+                      title: 'Debe a',
+                      isOwing: true,
+                      lines: owesTo[uid] ?? const <_DebtLine>[],
+                      color: _owesColor,
+                    ),
+                    (
+                      title: 'Le deben',
+                      isOwing: false,
+                      lines: owedBy[uid] ?? const <_DebtLine>[],
+                      color: _owedColor,
+                    ),
+                  ];
 
                   return Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
@@ -944,18 +980,14 @@ class _BalancesByPersonCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                        if (bal != 0) ...[
-                          const SizedBox(height: 4),
-                          if (lines.isEmpty)
-                            Text('$title: —',
-                                style: debtTextStyle.copyWith(
-                                    color: PixelColors.inkMuted))
-                          else ...[
-                            Text('$title:',
-                                style:
-                                    debtTextStyle.copyWith(color: lineColor)),
+                        for (final side in sides)
+                          if (side.lines.isNotEmpty) ...[
                             const SizedBox(height: 4),
-                            ...lines.map((l) => Padding(
+                            Text('${side.title}:',
+                                style:
+                                    debtTextStyle.copyWith(color: side.color)),
+                            const SizedBox(height: 4),
+                            ...side.lines.map((l) => Padding(
                                   padding: const EdgeInsets.only(
                                       left: 6, top: 3, bottom: 3),
                                   child: PixelSlot(
@@ -965,8 +997,7 @@ class _BalancesByPersonCard extends StatelessWidget {
                                       dense: true,
                                       title: l.name,
                                       onTap: () async {
-                                        final isOwing =
-                                            bal < 0; // esta persona "debe"
+                                        final isOwing = side.isOwing;
                                         final fromUser = isOwing
                                             ? uid
                                             : l.userId; // quien debe
@@ -1001,18 +1032,17 @@ class _BalancesByPersonCard extends StatelessWidget {
                                           Text(
                                             Fmt.money(l.amount),
                                             style: PixelFonts.display(
-                                                size: 9, color: lineColor),
+                                                size: 9, color: side.color),
                                           ),
                                           const SizedBox(width: 8),
                                           PixelGlyph(PixelGlyphs.arrowRight,
-                                              size: 10, color: lineColor),
+                                              size: 10, color: side.color),
                                         ],
                                       ),
                                     ),
                                   ),
                                 )),
                           ],
-                        ],
                         if (i < balances.length - 1) ...[
                           const SizedBox(height: 10),
                           const PixelDivider(),
@@ -1167,7 +1197,8 @@ class _DebtExplainSheet extends StatefulWidget {
 }
 
 class _DebtExplainSheetState extends State<_DebtExplainSheet> {
-  late final Future<List<Map<String, dynamic>>> _future;
+  /// [gastos entre los dos, pagos y perdones entre los dos]
+  late final Future<List<List<Map<String, dynamic>>>> _future;
   final _repo = BalancesRepo();
   bool _paying = false;
 
@@ -1231,10 +1262,24 @@ class _DebtExplainSheetState extends State<_DebtExplainSheet> {
     debugPrint(
         'PAIR DETAIL -> gid=${widget.groupId} a=${widget.fromUser} b=${widget.toUser}');
 
-    _future = repo
-        .getPairDebtDetail(
-            groupId: widget.groupId, a: widget.fromUser, b: widget.toUser)
-        .timeout(const Duration(seconds: 12));
+    _future = Future.wait([
+      repo.getPairDebtDetail(
+          groupId: widget.groupId, a: widget.fromUser, b: widget.toUser),
+      _pairSettlements(),
+    ]).timeout(const Duration(seconds: 12));
+  }
+
+  static String? _payer(Map<String, dynamic> r) =>
+      (r['from_user'] ?? r['from_guest'])?.toString();
+  static String? _payee(Map<String, dynamic> r) =>
+      (r['to_user'] ?? r['to_guest'])?.toString();
+
+  Future<List<Map<String, dynamic>>> _pairSettlements() async {
+    final pair = {widget.fromUser, widget.toUser};
+    final all = await _repo.listSettlements(widget.groupId);
+    return all
+        .where((r) => pair.contains(_payer(r)) && pair.contains(_payee(r)))
+        .toList();
   }
 
   @override
@@ -1276,7 +1321,7 @@ class _DebtExplainSheetState extends State<_DebtExplainSheet> {
   }
 
   Widget _detail() {
-    return FutureBuilder<List<Map<String, dynamic>>>(
+    return FutureBuilder<List<List<Map<String, dynamic>>>>(
       future: _future,
       builder: (context, snap) {
         debugPrint(
@@ -1311,9 +1356,10 @@ class _DebtExplainSheetState extends State<_DebtExplainSheet> {
           );
         }
 
-        final rows = snap.data ?? const <Map<String, dynamic>>[];
+        final rows = snap.data![0];
+        final settlements = snap.data![1];
 
-        if (rows.isEmpty) {
+        if (rows.isEmpty && settlements.isEmpty) {
           return Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -1401,6 +1447,28 @@ class _DebtExplainSheetState extends State<_DebtExplainSheet> {
                     amount: (r['amount'] as num?) ?? 0,
                     color: _owedColor,
                   )),
+            ],
+
+            if (settlements.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text('Pagos y perdones entre los dos',
+                  style:
+                      PixelFonts.body(size: 20, color: PixelColors.inkMuted)),
+              const SizedBox(height: 6),
+              ...settlements.map((r) {
+                // Verde: baja esta deuda. Rojo: la sube (pago al revés).
+                final reduces = _payer(r) == widget.fromUser;
+                final from = reduces ? widget.fromName : widget.toName;
+                final to = reduces ? widget.toName : widget.fromName;
+                return _DebtExpenseRow(
+                  description: r['kind'] == 'forgiven'
+                      ? '$to le perdonó a $from'
+                      : '$from le pagó a $to',
+                  date: (r['date'] ?? '').toString(),
+                  amount: (r['amount'] as num?) ?? 0,
+                  color: reduces ? _owedColor : _owesColor,
+                );
+              }),
             ],
           ],
         );

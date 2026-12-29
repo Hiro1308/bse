@@ -154,35 +154,12 @@ class _BreakdownSheet extends StatelessWidget {
             const PixelSectionTitle('Por grupo'),
             Flexible(
               child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final g in p.groups)
-                      PixelCard(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-                        onTap: () {
-                          Navigator.pop(context);
-                          context.push('/groups/${g.groupId}');
-                        },
-                        child: PixelListTile(
-                          dense: true,
-                          title: g.groupName,
-                          subtitle: g.archived
-                              ? '${_phrase(g.amount, p.name)} · archivado'
-                              : _phrase(g.amount, p.name),
-                          trailing: Text(
-                            g.amount < 0
-                                ? '-${Fmt.money(-g.amount)}'
-                                : '+${Fmt.money(g.amount)}',
-                            style: PixelFonts.title(
-                              size: 9,
-                              color: g.amount < 0 ? _owesColor : _owedColor,
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
+                child: _GroupDebtRows(
+                  person: p,
+                  onTap: (g) {
+                    Navigator.pop(context);
+                    context.push('/groups/${g.groupId}');
+                  },
                 ),
               ),
             ),
@@ -205,6 +182,127 @@ class _BreakdownSheet extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Una fila por grupo con lo que hay entre vos y [person].
+class _GroupDebtRows extends StatelessWidget {
+  const _GroupDebtRows({
+    required this.person,
+    required this.onTap,
+    this.currentGroupId,
+  });
+
+  final PersonBalance person;
+  final void Function(GroupDebt) onTap;
+
+  /// Grupo que ya está abierto: su fila no se puede tocar.
+  final String? currentGroupId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final g in person.groups)
+          PixelCard(
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+            onTap: g.groupId == currentGroupId ? null : () => onTap(g),
+            child: PixelListTile(
+              dense: true,
+              title: g.groupName,
+              subtitle: g.archived
+                  ? '${_phrase(g.amount, person.name)} · archivado'
+                  : _phrase(g.amount, person.name),
+              trailing: Text(
+                g.amount < 0
+                    ? '-${Fmt.money(-g.amount)}'
+                    : '+${Fmt.money(g.amount)}',
+                style: PixelFonts.title(
+                  size: 9,
+                  color: g.amount < 0 ? _owesColor : _owedColor,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Total general con un amigo: lo de cada grupo más los gastos entre los
+/// dos. Solo va en la pantalla de gastos de a dos; en un grupo se ve
+/// únicamente lo de ese grupo.
+class FriendOverallCard extends StatelessWidget {
+  const FriendOverallCard({
+    super.key,
+    required this.future,
+    required this.friendId,
+    required this.currentGroupId,
+    required this.onReturn,
+  });
+
+  final Future<List<PersonBalance>> future;
+  final String friendId;
+  final String currentGroupId;
+
+  /// Al volver de un grupo (puede haber pagos nuevos).
+  final VoidCallback onReturn;
+
+  @override
+  Widget build(BuildContext context) {
+    return PixelCard(
+      title: 'Total entre ustedes',
+      child: FutureBuilder<List<PersonBalance>>(
+        future: future,
+        builder: (context, snap) {
+          if (snap.connectionState != ConnectionState.done) {
+            return const Center(
+                child: PixelLoader(color: PixelColors.goldDark));
+          }
+          if (snap.hasError) {
+            return PixelNotice(
+              'No se pudo calcular el total: ${snap.error}',
+              kind: PixelNoticeKind.error,
+            );
+          }
+          final p = snap.data!.where((p) => p.userId == friendId).firstOrNull;
+          if (p == null) {
+            return Text('Están a mano', style: PixelFonts.body(size: 22));
+          }
+          final total = p.total;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                total.abs() < 0.01
+                    ? 'Quedan a mano entre grupos'
+                    : _phrase(total, p.name),
+                style: PixelFonts.body(
+                  size: 24,
+                  color: total < 0 ? _owesColor : _owedColor,
+                ),
+              ),
+              const SizedBox(height: 10),
+              _GroupDebtRows(
+                person: p,
+                currentGroupId: currentGroupId,
+                onTap: (g) async {
+                  await context.push('/groups/${g.groupId}');
+                  if (context.mounted) onReturn();
+                },
+              ),
+              Text(
+                'Cada deuda se paga en su grupo',
+                textAlign: TextAlign.center,
+                style: PixelFonts.body(size: 18, color: PixelColors.inkMuted),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -67,6 +67,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/users/:id',
         builder: (_, s) => UserProfileScreen(userId: s.pathParameters['id']!),
       ),
+      // Tu perfil tal como lo ven los demás, con el botón "Editar perfil".
+      GoRoute(
+        path: '/me',
+        builder: (_, __) => UserProfileScreen(userId: auth.currentUser?.id ?? ''),
+      ),
+      // Edición de todo el perfil: personaje, datos y cuentas de banco.
       GoRoute(
         path: '/avatar',
         builder: (context, state) => const AvatarProfileScreen(), // o AvatarEditorScreen

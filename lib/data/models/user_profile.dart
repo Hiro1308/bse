@@ -2,6 +2,8 @@ import 'package:bse/avatar/avatar_directory.dart';
 import 'package:bse/avatar/avatar_model.dart';
 import 'package:bse/shared/backgrounds.dart';
 
+import 'bank_account.dart';
+
 /// Género guardado en profiles.gender ('male' | 'female' | 'other').
 enum Gender {
   male('male', 'Hombre'),
@@ -31,11 +33,12 @@ class UserProfile {
     this.birthDate,
     this.avatar,
     this.background,
+    this.bankAccounts = const [],
   });
 
   static const columns =
       'id, display_name, email, bio, gender, birth_date, avatar_config, '
-      'profile_background';
+      'profile_background, bank_accounts';
 
   static const int maxBioLength = 160;
 
@@ -49,6 +52,9 @@ class UserProfile {
 
   /// Fondo del personaje en el perfil (null = blanco).
   final PixelBackground? background;
+
+  /// Cuentas de banco para que te paguen (profiles.bank_accounts).
+  final List<BankAccount> bankAccounts;
 
   /// Edad en años cumplidos, calculada a partir de [birthDate].
   int? get age => ageFrom(birthDate);
@@ -75,6 +81,7 @@ class UserProfile {
       birthDate: rawBirth is String ? DateTime.tryParse(rawBirth) : null,
       avatar: AvatarDirectory.parse(r['avatar_config']),
       background: PixelBackground.fromId(r['profile_background'] as String?),
+      bankAccounts: BankAccount.listFromJson(r['bank_accounts']),
     );
   }
 

@@ -132,7 +132,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
           PixelIconButton(
             tooltip: 'Tu perfil',
             glyph: PixelGlyphs.helmet,
-            onPressed: () => context.push('/avatar'),
+            onPressed: () => context.push('/me'),
           ),
           PixelIconButton(
             tooltip: 'Amigos',

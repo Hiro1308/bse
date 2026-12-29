@@ -10,10 +10,15 @@ import 'profile_backdrop.dart';
 import 'package:bse/shared/backgrounds.dart';
 import 'package:bse/data/models/user_profile.dart';
 import 'package:bse/data/repos/profile_repo.dart';
+import 'package:bse/features/profile/bank_accounts.dart';
 import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
 class AvatarProfileScreen extends StatefulWidget {
   const AvatarProfileScreen({super.key});
+
+  /// Última subida del avatar a Supabase. La vista previa del perfil la
+  /// espera antes de recargarse, para no mostrar el personaje viejo.
+  static Future<void> pendingUpload = Future.value();
 
   @override
   State<AvatarProfileScreen> createState() => _AvatarProfileScreenState();
@@ -76,7 +81,8 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
   /// Sube el avatar a Supabase para que los demás vean tu ícono.
   /// Si falla (sin red), se reintenta la próxima vez vía syncAvatar.
   void _pushAvatar(AvatarConfig c) {
-    _profileRepo.updateMyAvatarConfig(c).catchError((_) {});
+    AvatarProfileScreen.pendingUpload =
+        _profileRepo.updateMyAvatarConfig(c).catchError((_) {});
   }
 
   // Personaje por defecto: cuerpo y cabeza humana color amber, nada más.
@@ -131,7 +137,7 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
   Widget build(BuildContext context) {
     if (catalog == null || cfg == null) {
       return const PixelScaffold(
-        title: 'Perfil',
+        title: 'Editar perfil',
         body: PixelLoadingView(label: 'Preparando personaje…'),
       );
     }
@@ -140,7 +146,7 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
         avatarImagePath != null && File(avatarImagePath!).existsSync();
 
     return PixelScaffold(
-      title: 'Perfil',
+      title: 'Editar perfil',
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -211,6 +217,11 @@ class _AvatarProfileScreenState extends State<AvatarProfileScreen> {
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: _DisplayNameCard(avatar: cfg),
+              ),
+              const SizedBox(height: 16),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: const BankAccountsEditorCard(),
               ),
             ],
           ),

@@ -5,6 +5,7 @@ import 'package:bse/avatar/avatar_storage.dart';
 import '../../core/supabase.dart';
 import 'package:bse/avatar/profile_backdrop.dart';
 import 'package:bse/shared/backgrounds.dart';
+import '../models/bank_account.dart';
 import '../models/user_profile.dart';
 
 class ProfileRepo {
@@ -89,6 +90,31 @@ class ProfileRepo {
       'birth_date': UserProfile.dateToDb(birthDate),
     }).eq('id', AppSupabase.uid!);
     return getMyProfile();
+  }
+
+  /// Reemplaza tus cuentas de banco. Saca las vacías y las repetidas.
+  Future<List<BankAccount>> updateMyBankAccounts(
+      List<BankAccount> accounts) async {
+    AppSupabase.requireAuth();
+    final clean = <BankAccount>[];
+    for (final a in accounts) {
+      final number = a.number.trim();
+      if (number.isEmpty) continue;
+      if (number.length > BankAccount.maxNumberLength) {
+        throw ArgumentError('El número puede tener hasta '
+            '${BankAccount.maxNumberLength} caracteres');
+      }
+      final c = BankAccount(bank: a.bank, currency: a.currency, number: number);
+      if (!clean.contains(c)) clean.add(c);
+    }
+    if (clean.length > BankAccount.maxAccounts) {
+      throw ArgumentError(
+          'Podés tener hasta ${BankAccount.maxAccounts} cuentas');
+    }
+    await AppSupabase.client.from('profiles').update({
+      'bank_accounts': [for (final a in clean) a.toJson()],
+    }).eq('id', AppSupabase.uid!);
+    return clean;
   }
 
   /// Avatar guardado en Supabase para el usuario logueado.

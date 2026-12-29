@@ -48,6 +48,10 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
   bool? _archived; // null mientras carga
   bool _deleting = false;
 
+  /// Grupo directo: gastos solo entre dos amigos (se abre desde Amigos).
+  /// Sin tareas, miembros, invitados, archivar ni borrar.
+  bool _direct = false;
+
   // filtros / agrupación de gastos
   bool groupByPerson = false;
   String query = '';
@@ -101,8 +105,23 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
     try {
       final group = await groupsRepo.getGroup(widget.groupId);
       if (!mounted || group == null) return;
+      final direct = group['direct_key'] != null;
+      String? name = group['name'] as String?;
+      if (direct) {
+        // Gastos entre dos amigos: el título es el nombre del otro.
+        final me = Supabase.instance.client.auth.currentUser?.id;
+        final members = await _membersF;
+        final other = members.firstWhere(
+          (m) => m['user_id'] != me,
+          orElse: () => const {},
+        );
+        final otherName = (other['profiles'] as Map?)?['display_name'];
+        name = otherName == null ? 'Gastos entre amigos' : 'Vos y $otherName';
+        if (!mounted) return;
+      }
       setState(() {
-        _groupName = group['name'] as String?;
+        _direct = direct;
+        _groupName = name;
         _createdBy = group['created_by'] as String?;
         _archived = group['archived_at'] != null;
       });
@@ -379,20 +398,21 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
           glyph: PixelGlyphs.refresh,
           onPressed: () => setState(_refresh),
         ),
-        if (_archived != null)
+        if (_archived != null && !_direct)
           PixelIconButton(
             tooltip: _archived! ? 'Desarchivar grupo' : 'Archivar grupo',
             glyph: PixelGlyphs.chest,
             onPressed: _deleting ? null : _toggleArchived,
           ),
-        if (_isCreator)
+        // Todos los miembros son admin: cualquiera puede borrar el grupo.
+        if (_createdBy != null && !_direct)
           PixelIconButton(
             tooltip: 'Borrar grupo',
             glyph: PixelGlyphs.trash,
             style: PixelStyle.danger,
             onPressed: _deleting ? null : _deleteGroup,
           ),
-        if (_createdBy != null)
+        if (_createdBy != null && !_direct)
           PixelIconButton(
             tooltip: 'Salir del grupo',
             glyph: PixelGlyphs.logout,
@@ -400,239 +420,253 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
             onPressed: _deleting ? null : _leaveGroup,
           ),
       ],
-      body: ListView(
+      // SingleChildScrollView + Column: mantiene vivas las secciones al
+      // scrollear (ListView las descartaba y recargaban al volver a verse).
+      body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(12, 16, 12, 32),
-        children: [
-          GroupTasksSection(
-            groupId: widget.groupId,
-            membersFuture: _membersF,
-          ),
-          const SizedBox(height: 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!_direct) ...[
+              GroupTasksSection(
+                groupId: widget.groupId,
+                membersFuture: _membersF,
+              ),
+              const SizedBox(height: 18),
+            ],
 
-          _YourSummaryCard(dataFuture: _summaryF),
-          const SizedBox(height: 14),
+            _YourSummaryCard(dataFuture: _summaryF),
+            const SizedBox(height: 14),
 
-          _BalancesByPersonCard(
-            groupId: widget.groupId,
-            dataFuture: _balancesDebtsF,
-            onPaid: () => setState(_refresh),
-          ),
-          const SizedBox(height: 14),
-          _SettlementsCard(
-            settlementsFuture: _settlementsF,
-            onUndo: _undoSettlement,
-          ),
-
-          const SizedBox(height: 14),
-          PixelSectionTitle(
-            'Miembros',
-            trailing: PixelButton(
-              glyph: PixelGlyphs.personAdd,
-              label: 'Agregar',
-              style: PixelStyle.parchment,
-              textSize: 8,
-              depth: 3,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              onPressed: () =>
-                  context.push('/groups/${widget.groupId}/members/add'),
+            _BalancesByPersonCard(
+              groupId: widget.groupId,
+              dataFuture: _balancesDebtsF,
+              onPaid: () => setState(_refresh),
             ),
-          ),
-          _MembersChips(membersFuture: _membersF),
-
-          const SizedBox(height: 14),
-          PixelSectionTitle(
-            'Invitados',
-            trailing: PixelButton(
-              glyph: PixelGlyphs.plus,
-              label: 'Invitado',
-              style: PixelStyle.parchment,
-              textSize: 8,
-              depth: 3,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              onPressed: _addGuest,
+            const SizedBox(height: 14),
+            _SettlementsCard(
+              settlementsFuture: _settlementsF,
+              onUndo: _undoSettlement,
             ),
-          ),
-          _GuestChips(guestsFuture: _guestsF, onTap: _deleteGuest),
 
-          const SizedBox(height: 18),
-          const PixelSectionTitle('Gastos'),
-
-          PixelButton(
-            glyph: PixelGlyphs.plus,
-            label: 'Agregar gasto',
-            expand: true,
-            onPressed: () async {
-              await context.push('/groups/${widget.groupId}/expense/create');
-              if (context.mounted) setState(_refresh);
-            },
-          ),
-
-          const SizedBox(height: 14),
-
-          // buscador + toggle
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  style: PixelFonts.body(),
-                  decoration: const InputDecoration(
-                    labelText: 'Buscar gasto…',
-                    prefixIcon: PixelFieldIcon(PixelGlyphs.search),
-                  ),
-                  onChanged: (v) =>
-                      setState(() => query = v.trim().toLowerCase()),
+            if (!_direct) ...[
+              const SizedBox(height: 14),
+              PixelSectionTitle(
+                'Miembros',
+                trailing: PixelButton(
+                  glyph: PixelGlyphs.personAdd,
+                  label: 'Agregar',
+                  style: PixelStyle.parchment,
+                  textSize: 8,
+                  depth: 3,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  onPressed: () =>
+                      context.push('/groups/${widget.groupId}/members/add'),
                 ),
               ),
-              const SizedBox(width: 8),
-              PixelButton(
-                label: 'Por persona',
-                textSize: 8,
-                depth: 3,
-                selected: groupByPerson,
-                style: groupByPerson ? PixelStyle.gold : PixelStyle.parchment,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
-                onPressed: () => setState(() => groupByPerson = !groupByPerson),
+              _MembersChips(membersFuture: _membersF),
+              const SizedBox(height: 14),
+              PixelSectionTitle(
+                'Invitados',
+                trailing: PixelButton(
+                  glyph: PixelGlyphs.plus,
+                  label: 'Invitado',
+                  style: PixelStyle.parchment,
+                  textSize: 8,
+                  depth: 3,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  onPressed: _addGuest,
+                ),
               ),
+              _GuestChips(guestsFuture: _guestsF, onTap: _deleteGuest),
             ],
-          ),
-          const SizedBox(height: 12),
 
-          FutureBuilder(
-            future: _expensesF,
-            builder: (context, snap) {
-              if (!snap.hasData && !snap.hasError) {
-                return const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Center(child: PixelLoader()),
-                );
-              }
-              if (snap.hasError) {
-                return PixelNotice('Error: ${snap.error}',
-                    kind: PixelNoticeKind.error);
-              }
-              final items = snap.data ?? const [];
+            const SizedBox(height: 18),
+            const PixelSectionTitle('Gastos'),
 
-              if (items.isEmpty) {
-                return const PixelNotice('Todavía no hay gastos');
-              }
+            PixelButton(
+              glyph: PixelGlyphs.plus,
+              label: 'Agregar gasto',
+              expand: true,
+              onPressed: () async {
+                await context.push('/groups/${widget.groupId}/expense/create');
+                if (context.mounted) setState(_refresh);
+              },
+            ),
 
-              String payerName(Map<String, dynamic> e) {
-                final who = (e['profiles'] as Map?)?['display_name'] ??
-                    (e['guest'] as Map?)?['name'];
-                return (who ?? 'Alguien').toString();
-              }
+            const SizedBox(height: 14),
 
-              bool payerIsGuest(Map<String, dynamic> e) =>
-                  e['paid_by_guest'] != null;
-              String payerId(Map<String, dynamic> e) =>
-                  (e['paid_by'] ?? e['paid_by_guest'] ?? '').toString();
+            // buscador + toggle
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    style: PixelFonts.body(),
+                    decoration: const InputDecoration(
+                      labelText: 'Buscar gasto…',
+                      prefixIcon: PixelFieldIcon(PixelGlyphs.search),
+                    ),
+                    onChanged: (v) =>
+                        setState(() => query = v.trim().toLowerCase()),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                PixelButton(
+                  label: 'Por persona',
+                  textSize: 8,
+                  depth: 3,
+                  selected: groupByPerson,
+                  style: groupByPerson ? PixelStyle.gold : PixelStyle.parchment,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+                  onPressed: () =>
+                      setState(() => groupByPerson = !groupByPerson),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
 
-              bool matchesFilters(Map<String, dynamic> e) {
-                if (query.isEmpty) return true;
-                final desc = (e['description'] ?? '').toString().toLowerCase();
-                final who = payerName(e).toLowerCase();
-                return desc.contains(query) || who.contains(query);
-              }
+            FutureBuilder(
+              future: _expensesF,
+              builder: (context, snap) {
+                if (!snap.hasData && !snap.hasError) {
+                  return const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Center(child: PixelLoader()),
+                  );
+                }
+                if (snap.hasError) {
+                  return PixelNotice('Error: ${snap.error}',
+                      kind: PixelNoticeKind.error);
+                }
+                final items = snap.data ?? const [];
 
-              final filtered = items.where(matchesFilters).toList();
+                if (items.isEmpty) {
+                  return const PixelNotice('Todavía no hay gastos');
+                }
 
-              if (filtered.isEmpty) {
-                return const PixelNotice('No hay resultados con esos filtros');
-              }
+                String payerName(Map<String, dynamic> e) {
+                  final who = (e['profiles'] as Map?)?['display_name'] ??
+                      (e['guest'] as Map?)?['name'];
+                  return (who ?? 'Alguien').toString();
+                }
 
-              // lista plana
-              if (!groupByPerson) {
+                bool payerIsGuest(Map<String, dynamic> e) =>
+                    e['paid_by_guest'] != null;
+                String payerId(Map<String, dynamic> e) =>
+                    (e['paid_by'] ?? e['paid_by_guest'] ?? '').toString();
+
+                bool matchesFilters(Map<String, dynamic> e) {
+                  if (query.isEmpty) return true;
+                  final desc =
+                      (e['description'] ?? '').toString().toLowerCase();
+                  final who = payerName(e).toLowerCase();
+                  return desc.contains(query) || who.contains(query);
+                }
+
+                final filtered = items.where(matchesFilters).toList();
+
+                if (filtered.isEmpty) {
+                  return const PixelNotice(
+                      'No hay resultados con esos filtros');
+                }
+
+                // lista plana
+                if (!groupByPerson) {
+                  return Column(
+                    children: filtered.map((e) {
+                      final who = payerName(e);
+                      return PixelCard(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+                        child: PixelListTile(
+                          leading: _ParticipantIcon(
+                            id: payerId(e),
+                            name: who,
+                            isGuest: payerIsGuest(e),
+                            size: 36,
+                          ),
+                          title: (e['description'] ?? 'Gasto').toString(),
+                          subtitle: 'Pagó: $who',
+                          onTap: () => _expenseOptions(e),
+                          trailing: Text(
+                            Fmt.money(e['total'] ?? 0),
+                            style: PixelFonts.display(size: 10),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  );
+                }
+
+                // agrupado por persona
+                final Map<String, List<Map<String, dynamic>>> grouped = {};
+                for (final e in filtered) {
+                  final who = payerName(e);
+                  grouped.putIfAbsent(who, () => []).add(e);
+                }
+
+                final persons = grouped.keys.toList()
+                  ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
                 return Column(
-                  children: filtered.map((e) {
-                    final who = payerName(e);
+                  children: persons.map((person) {
+                    final list = grouped[person]!;
+                    final totalPerson = list.fold<num>(
+                      0,
+                      (a, e) => a + ((e['total'] as num?) ?? 0),
+                    );
+
                     return PixelCard(
                       margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-                      child: PixelListTile(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 2, vertical: 2),
+                      child: ExpansionTile(
+                        onExpansionChanged: (open) => setState(() => open
+                            ? _expandedPersons.add(person)
+                            : _expandedPersons.remove(person)),
+                        trailing: PixelGlyph(
+                          _expandedPersons.contains(person)
+                              ? PixelGlyphs.chevronUp
+                              : PixelGlyphs.chevronDown,
+                          size: 14,
+                          color: PixelColors.woodLight,
+                        ),
                         leading: _ParticipantIcon(
-                          id: payerId(e),
-                          name: who,
-                          isGuest: payerIsGuest(e),
-                          size: 36,
+                          id: payerId(list.first),
+                          name: person,
+                          isGuest: payerIsGuest(list.first),
+                          tappable: false,
                         ),
-                        title: (e['description'] ?? 'Gasto').toString(),
-                        subtitle: 'Pagó: $who',
-                        onTap: () => _expenseOptions(e),
-                        trailing: Text(
-                          Fmt.money(e['total'] ?? 0),
-                          style: PixelFonts.display(size: 10),
+                        title: Text(person, style: PixelFonts.body(size: 23)),
+                        subtitle: Text(
+                          '${list.length} gasto(s) • Total: ${Fmt.money(totalPerson)}',
+                          style: PixelFonts.body(
+                              size: 19, color: PixelColors.inkMuted),
                         ),
+                        childrenPadding:
+                            const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                        children: list.map((e) {
+                          return PixelListTile(
+                            dense: true,
+                            onTap: () => _expenseOptions(e),
+                            title: (e['description'] ?? 'Gasto').toString(),
+                            trailing: Text(
+                              Fmt.money(e['total'] ?? 0),
+                              style: PixelFonts.display(size: 9),
+                            ),
+                          );
+                        }).toList(),
                       ),
                     );
                   }).toList(),
                 );
-              }
-
-              // agrupado por persona
-              final Map<String, List<Map<String, dynamic>>> grouped = {};
-              for (final e in filtered) {
-                final who = payerName(e);
-                grouped.putIfAbsent(who, () => []).add(e);
-              }
-
-              final persons = grouped.keys.toList()
-                ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-
-              return Column(
-                children: persons.map((person) {
-                  final list = grouped[person]!;
-                  final totalPerson = list.fold<num>(
-                    0,
-                    (a, e) => a + ((e['total'] as num?) ?? 0),
-                  );
-
-                  return PixelCard(
-                    margin: const EdgeInsets.only(bottom: 10),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-                    child: ExpansionTile(
-                      onExpansionChanged: (open) => setState(() => open
-                          ? _expandedPersons.add(person)
-                          : _expandedPersons.remove(person)),
-                      trailing: PixelGlyph(
-                        _expandedPersons.contains(person)
-                            ? PixelGlyphs.chevronUp
-                            : PixelGlyphs.chevronDown,
-                        size: 14,
-                        color: PixelColors.woodLight,
-                      ),
-                      leading: _ParticipantIcon(
-                        id: payerId(list.first),
-                        name: person,
-                        isGuest: payerIsGuest(list.first),
-                        tappable: false,
-                      ),
-                      title: Text(person, style: PixelFonts.body(size: 23)),
-                      subtitle: Text(
-                        '${list.length} gasto(s) • Total: ${Fmt.money(totalPerson)}',
-                        style: PixelFonts.body(
-                            size: 19, color: PixelColors.inkMuted),
-                      ),
-                      childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-                      children: list.map((e) {
-                        return PixelListTile(
-                          dense: true,
-                          onTap: () => _expenseOptions(e),
-                          title: (e['description'] ?? 'Gasto').toString(),
-                          trailing: Text(
-                            Fmt.money(e['total'] ?? 0),
-                            style: PixelFonts.display(size: 9),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  );
-                }).toList(),
-              );
-            },
-          ),
-        ],
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

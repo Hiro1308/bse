@@ -3,9 +3,11 @@ import 'package:bse/avatar/profile_backdrop.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:bse/avatar/avatar_preview.dart';
+import 'package:bse/avatar/avatar_profile_screen.dart';
 import 'package:bse/core/supabase.dart';
 import 'package:bse/data/models/user_profile.dart';
 import 'package:bse/data/repos/profile_repo.dart';
+import 'package:bse/features/profile/bank_accounts.dart';
 import 'package:bse/shared/widgets/pixel/pixel_ui.dart';
 
 /// Abre el perfil público de [userId].
@@ -32,6 +34,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   Future<void> _editMine() async {
     await context.push('/avatar');
+    await AvatarProfileScreen.pendingUpload;
     if (!mounted) return;
     setState(() {
       _future = ProfileRepo().getProfile(widget.userId);
@@ -138,6 +141,21 @@ class _ProfileBody extends StatelessWidget {
                 style: PixelFonts.title(
                     size: 16, color: PixelColors.cream, shadow: true),
               ),
+              if (onEdit != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'Así te ven los demás',
+                  textAlign: TextAlign.center,
+                  style: PixelFonts.body(size: 20, color: PixelColors.cream),
+                ),
+                const SizedBox(height: 12),
+                PixelButton(
+                  glyph: PixelGlyphs.edit,
+                  label: 'Editar perfil',
+                  expand: true,
+                  onPressed: onEdit,
+                ),
+              ],
               const SizedBox(height: 16),
               PixelCard(
                 title: 'Bio',
@@ -182,15 +200,13 @@ class _ProfileBody extends StatelessWidget {
                   ],
                 ),
               ),
-              if (onEdit != null) ...[
-                const SizedBox(height: 16),
-                PixelButton(
-                  glyph: PixelGlyphs.edit,
-                  label: 'Editar mi perfil',
-                  expand: true,
-                  onPressed: onEdit,
-                ),
-              ],
+              const SizedBox(height: 12),
+              BankAccountsCard(
+                accounts: p.bankAccounts,
+                emptyText: isMe
+                    ? 'Todavía no agregaste cuentas de banco'
+                    : 'Sin cuentas de banco',
+              ),
             ],
           ),
         ),

@@ -3,8 +3,10 @@ import '../../core/supabase.dart';
 class GroupsRepo {
   /// Tus grupos. Con [archived] en true, solo los archivados; si no, solo
   /// los activos. El archivado es del grupo (vale para todos sus miembros).
+  /// Los grupos directos (gastos entre dos amigos) quedan afuera salvo con
+  /// [includeDirect].
   Future<List<Map<String, dynamic>>> listMyGroups(
-      {bool archived = false}) async {
+      {bool archived = false, bool includeDirect = false}) async {
     AppSupabase.requireAuth();
     final uid = AppSupabase.uid!;
 
@@ -13,10 +15,11 @@ class GroupsRepo {
         .from('group_members')
         .select(
           'group_id, joined_at, '
-          'groups!inner(id, name, created_at, archived_at, '
+          'groups!inner(id, name, created_at, archived_at, direct_key, '
           'group_members(user_id, profiles(display_name)))',
         )
         .eq('user_id', uid);
+    if (!includeDirect) q = q.isFilter('groups.direct_key', null);
     q = archived
         ? q.not('groups.archived_at', 'is', null)
         : q.isFilter('groups.archived_at', null);
@@ -69,13 +72,24 @@ class GroupsRepo {
   Future<Map<String, dynamic>?> getGroup(String groupId) async {
     return AppSupabase.client
         .from('groups')
-        .select('name, created_by, archived_at')
+        .select('name, created_by, archived_at, direct_key')
         .eq('id', groupId)
         .maybeSingle();
   }
 
+  /// Grupo directo entre vos y [friendId] (gastos solo entre los dos,
+  /// aislados de los grupos). Lo crea si no existe. Devuelve su id.
+  Future<String> getOrCreateDirectGroup(String friendId) async {
+    AppSupabase.requireAuth();
+    final id = await AppSupabase.client.rpc(
+      'get_or_create_direct_group',
+      params: {'friend': friendId},
+    );
+    return id as String;
+  }
+
   /// Borra el grupo con miembros, tareas, gastos y pagos (cascada en la DB).
-  /// Solo lo puede hacer quien lo creó (policy groups_delete_creator).
+  /// Lo puede hacer cualquier miembro.
   Future<void> deleteGroup(String groupId) async {
     AppSupabase.requireAuth();
     final deleted = await AppSupabase.client
